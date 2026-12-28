@@ -1,0 +1,37 @@
+/* Color primitive: green
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Used for success states, positive indicators, confirmations, and
+ * "go" signals across the UI. Communicates safety and completion.
+ *
+ * Base:      hsl(92 100% 42.5%) — vivid lime green
+ *
+ * Alpha scale:
+ *   faint   10% — success section background
+ *   subtle  15% — success hover tint
+ *   muted   25% — success badge / unconfirmed state
+ *   strong  50% — semi-opaque progress fill
+ *   intense 75% — success border / checkmark icon
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+:root {
+    /* ── Full ── solid green (#14A800): primary CTA, keywords, highlighted data */
+    --color-green:         #14A800;
+
+    /* ── Green wash ── tags, badges, icon tiles (#EAF6E8) */
+    --color-green-wash:    #EAF6E8;
+
+    /* ── Faint (10%) ── subtle green background wash */
+    --color-green-faint:   rgba(20, 168, 0, 0.10);
+
+    /* ── Subtle (15%) ── hover tint on green-themed surfaces */
+    --color-green-subtle:  rgba(20, 168, 0, 0.15);
+
+    /* ── Muted (25%) ── badge / progress background */
+    --color-green-muted:   rgba(20, 168, 0, 0.25);
+
+    /* ── Strong (50%) ── semi-opaque progress fill */
+    --color-green-strong:  rgba(20, 168, 0, 0.50);
+
+    /* ── Intense (75%) ── border, icon fill */
+    --color-green-intense: rgba(20, 168, 0, 0.75);
+}

@@ -1,0 +1,34 @@
+/* Color primitive: ink
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Soft black used for body text, headings, and the secondary brand fill.
+ * Pairs with the primary brand orange (#FF7F11).
+ *
+ * Base:      hsl(0 0% 12.9%) — #212121 soft black
+ *
+ * Alpha scale:
+ *   faint   10% — very subtle dark overlay on light surfaces
+ *   subtle  15% — pressed state, light scrim
+ *   muted   25% — secondary text tint over colored backgrounds
+ *   strong  50% — overlay for focus or modal dimming
+ *   intense 75% — near-opaque dark layer
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+:root {
+    /* ── Full ── Ink (#16211C): headlines, titles, maximum contrast */
+    --color-ink:         #16211C;
+
+    /* ── Faint (10%) ── subtle dark overlay */
+    --color-ink-faint:   rgba(22, 33, 28, 0.10);
+
+    /* ── Subtle (15%) ── light tint on surfaces */
+    --color-ink-subtle:  rgba(22, 33, 28, 0.15);
+
+    /* ── Muted (25%) ── secondary text tint */
+    --color-ink-muted:   rgba(22, 33, 28, 0.25);
+
+    /* ── Strong (50%) ── modal backdrop, focus dimmer */
+    --color-ink-strong:  rgba(22, 33, 28, 0.50);
+
+    /* ── Intense (75%) ── near-opaque dark overlay */
+    --color-ink-intense: rgba(22, 33, 28, 0.75);
+}

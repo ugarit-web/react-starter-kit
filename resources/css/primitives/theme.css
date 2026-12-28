@@ -1,0 +1,112 @@
+/* Primitives — Tailwind CSS v4 Theme Bridge
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Maps primitive tokens into the Tailwind v4 utility namespace (@theme inline).
+ * Enables utility classes like font-sans, text-hero, rounded-card, gap-element-gap.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+@theme inline {
+    /* ── Typography Families ── */
+    --font-sans: var(--font-family-primary);
+    --font-arabic: var(--font-family-arabic);
+    --font-latin: var(--font-family-latin);
+    --font-mono: var(--font-family-mono);
+    --font-serif: var(--font-family-serif);
+
+    /* ── 17 Typographical Roles as Text Sizes ── */
+    --text-hero: var(--font-size-hero);
+    --text-display: var(--font-size-display);
+    --text-heading: var(--font-size-heading);
+    --text-title: var(--font-size-title);
+    --text-metric: var(--font-size-metric);
+    --text-quote: var(--font-size-quote);
+    --text-callout: var(--font-size-callout);
+    --text-body: var(--font-size-body);
+    --text-emphasis: var(--font-size-emphasis);
+    --text-navigation: var(--font-size-navigation);
+    --text-label: var(--font-size-label);
+    --text-code: var(--font-size-code);
+    --text-kbd: var(--font-size-kbd);
+    --text-caption: var(--font-size-caption);
+    --text-eyebrow: var(--font-size-eyebrow);
+    --text-overline: var(--font-size-overline);
+    --text-hairline: var(--font-size-hairline);
+
+    /* ── Border radii ──
+     * Every numeric step is a degree of --radius, so the whole lab
+     * follows that one length. rounded-full stays a capsule.
+     */
+    --radius: var(--radius-soft);
+    --radius-xs: var(--radius-hairline);
+    --radius-sm: var(--radius-subtle);
+    --radius-md: var(--radius-soft);
+    --radius-lg: var(--radius-rounded);
+    --radius-xl: var(--radius-card);
+    --radius-2xl: var(--radius-panel);
+    --radius-3xl: var(--radius-sheet);
+    --radius-4xl: var(--radius-feature);
+    --radius-full: var(--radius-pill);
+    --radius-sharp: var(--radius-sharp);
+    --radius-hairline: var(--radius-hairline);
+    --radius-subtle: var(--radius-subtle);
+    --radius-soft: var(--radius-soft);
+    --radius-rounded: var(--radius-rounded);
+    --radius-card: var(--radius-card);
+    --radius-panel: var(--radius-panel);
+    --radius-modal: var(--radius-modal);
+    --radius-sheet: var(--radius-sheet);
+    --radius-feature: var(--radius-feature);
+    --radius-pill: var(--radius-pill);
+
+    /* ── Fluid Spacing ── */
+    --spacing-micro: var(--space-micro);
+    --spacing-tight: var(--space-tight);
+    --spacing-element-gap: var(--space-element-gap);
+    --spacing-element-stack: var(--space-element-stack);
+    --spacing-element-inset-compact: var(--space-element-inset-compact);
+    --spacing-element-inset-default: var(--space-element-inset-default);
+    --spacing-element-inset-comfortable: var(--space-element-inset-comfortable);
+    --spacing-component-group: var(--space-component-group);
+    --spacing-component-padding: var(--space-component-padding);
+    --spacing-component-gap: var(--space-component-gap);
+    --spacing-layout-panel: var(--space-layout-panel);
+    --spacing-layout-section: var(--space-layout-section);
+    --spacing-layout-region: var(--space-layout-region);
+    --spacing-layout-band: var(--space-layout-band);
+    --spacing-layout-hero: var(--space-layout-hero);
+
+    /* ── Breakpoints (px values match primitives/breakpoint.css) ── */
+    --breakpoint-sphone: 320px;
+    --breakpoint-phone: 375px;
+    --breakpoint-tablet: 768px;
+    --breakpoint-laptop: 1024px;
+    --breakpoint-desktop: 1440px;
+    --breakpoint-wide: 1920px;
+
+    /* ── Content width caps ── */
+    --container-prose: var(--layout-content-prose);
+    --container-form: var(--layout-content-form);
+    --container-card: var(--layout-content-card);
+    --container-narrow: var(--layout-content-narrow);
+    --container-medium: var(--layout-content-medium);
+    --container-wide: var(--layout-content-wide);
+
+    /* ── Stacking layers ── */
+    --z-index-ground: var(--z-ground);
+    --z-index-raised: var(--z-raised);
+    --z-index-dropdown: var(--z-dropdown);
+    --z-index-sticky: var(--z-sticky);
+    --z-index-overlay: var(--z-overlay);
+    --z-index-modal: var(--z-modal);
+    --z-index-popover: var(--z-popover);
+    --z-index-toast: var(--z-toast);
+    --z-index-spotlight: var(--z-spotlight);
+    --z-index-system: var(--z-system);
+
+    /* ── Elevation ── */
+    --shadow-resting: var(--elevation-resting);
+    --shadow-lifted: var(--elevation-lifted);
+    --shadow-floating: var(--elevation-floating);
+    --shadow-overhead: var(--elevation-overhead);
+    --shadow-modal: var(--elevation-modal);
+    --shadow-sticky: var(--elevation-sticky);
+}

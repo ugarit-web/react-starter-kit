@@ -1,0 +1,35 @@
+/* Color primitive: orange
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Primary brand accent of the Ugarit design system.
+ * Used for primary actions, focus rings, highlights, and brand moments.
+ * Also anchors the warm end of the orange→red heat gradient.
+ *
+ * Base:      hsl(27.73 100% 53.3%) — #FF7F11 vivid brand orange
+ *
+ * Alpha scale:
+ *   faint   10% — brand background wash
+ *   subtle  15% — hover tint on brand surfaces
+ *   muted   25% — notification badge / soft brand chip
+ *   strong  50% — semi-opaque brand overlay
+ *   intense 75% — brand border / icon fill
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+:root {
+    /* ── Full ── solid brand orange, primary CTA and focus indicator */
+    --color-orange:         hsl(20.5 90.2% 48.2%);
+
+    /* ── Faint (10%) ── brand background wash, tag fill */
+    --color-orange-faint:   hsl(20.5 90.2% 48.2% / 0.10);
+
+    /* ── Subtle (15%) ── hover tint on orange-accented surfaces */
+    --color-orange-subtle:  hsl(20.5 90.2% 48.2% / 0.15);
+
+    /* ── Muted (25%) ── soft brand chip, unread indicator */
+    --color-orange-muted:   hsl(20.5 90.2% 48.2% / 0.25);
+
+    /* ── Strong (50%) ── semi-opaque brand or progress fill */
+    --color-orange-strong:  hsl(20.5 90.2% 48.2% / 0.50);
+
+    /* ── Intense (75%) ── brand border, activity icon */
+    --color-orange-intense: hsl(20.5 90.2% 48.2% / 0.75);
+}

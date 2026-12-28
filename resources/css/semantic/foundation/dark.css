@@ -1,0 +1,211 @@
+/* Semantic Foundation: Dark Theme
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Dark mode overrides for all foundation tokens.
+ * Applied to the `.dark` class on the root element (e.g. <html class="dark">).
+ *
+ * All values reference --color-* primitives with appropriate alpha variants
+ * to achieve the dark mode inversion.
+ *
+ * Structure mirrors foundation/light.css exactly (same sections, same order).
+ *
+ * Sections:
+ *   §1  Canvas        — inverted background (ink) and foreground (mist)
+ *   §2  Surface       — dark card / panel surfaces
+ *   §3  Brand / Primary — brand CTA fill (Green #14A800)
+ *   §4  Secondary     — secondary action stays soft surface
+ *   §5  Muted / Ghost — de-emphasized fills on dark
+ *   §6  Accent        — softer green accent on dark
+ *   §7  Destructive   — same red, same usage
+ *   §8  Semantic status — success, warning, info, disabled on dark
+ *   §9  Form chrome   — input border and ring on dark
+ *   §10 Sidebar       — dark sidebar surface
+ *   §11 Charts        — unchanged data palette
+ *   §12 Scrim         — darker, more opaque scrim
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+.dark {
+
+    /* ══════════════════════════════════════════════
+       §1  CANVAS — inverted page background / text
+       ══════════════════════════════════════════════ */
+
+    /* ── Background ── deep ink (near-black) as the page canvas */
+    --background:              #111A15;
+
+    /* ── Foreground ── mist text on dark canvas */
+    --foreground:              #F5F5F5;
+
+
+    /* ══════════════════════════════════════════════
+       §2  SURFACE — dark card and floating surfaces
+       ══════════════════════════════════════════════ */
+
+    /* ── Card ── dark ink card container */
+    --card:                    #16211C;
+
+    /* ── Card foreground ── mist text on dark cards */
+    --card-foreground:         #F5F5F5;
+
+    /* ── Popover ── elevated dark surface */
+    --popover:                 #1C2B24;
+
+    /* ── Popover foreground ── mist text in popovers */
+    --popover-foreground:      #F5F5F5;
+
+
+    /* ══════════════════════════════════════════════
+       §3  BRAND / PRIMARY — brand color (Green #14A800)
+       ══════════════════════════════════════════════ */
+
+    /* ── Primary ── green CTA fill */
+    --primary:                 #14A800;
+
+    /* ── Primary foreground ── white text on primary buttons */
+    --primary-foreground:      #ffffff;
+
+    /* ── Primary hover ── lighter green for hover on dark */
+    --primary-hover:           #22C55E;
+
+    /* ── Primary pressed ── solid green */
+    --primary-pressed:         #16A34A;
+
+
+    /* ══════════════════════════════════════════════
+       §4  SECONDARY — inverted secondary action
+       ══════════════════════════════════════════════ */
+
+    /* ── Secondary ── deep surface action */
+    --secondary:               #23332C;
+
+    /* ── Secondary foreground ── mist text on secondary buttons */
+    --secondary-foreground:    #F5F5F5;
+
+    /* ── Secondary hover ── softened surface on hover */
+    --secondary-hover:         #2B3E36;
+
+
+    /* ══════════════════════════════════════════════
+       §5  MUTED / GHOST — de-emphasized fills on dark
+       ══════════════════════════════════════════════ */
+
+    /* ── Muted ── dark surface tint as ghost fill */
+    --muted:                   #1C2B24;
+
+    /* ── Muted foreground ── secondary text on dark */
+    --muted-foreground:        #A1B2A9;
+
+
+    /* ══════════════════════════════════════════════
+       §6  ACCENT — subtle green accent on dark
+       ══════════════════════════════════════════════ */
+
+    /* ── Accent ── soft green wash tint on dark */
+    --accent:                  var(--color-green);
+
+    /* ── Accent foreground ── bright green text */
+    --accent-foreground:       #4ADE80;
+
+
+    /* ══════════════════════════════════════════════
+       §7  DESTRUCTIVE — error color (same, theme-agnostic)
+       ══════════════════════════════════════════════ */
+
+    /* ── Destructive ── same red in dark mode */
+    --destructive:             var(--color-red);
+
+    /* ── Destructive foreground ── white text on red */
+    --destructive-foreground:  var(--color-paper);
+
+    /* ── Destructive hover ── intensified red */
+    --destructive-hover:       var(--color-red-intense);
+
+    /* ── Destructive muted ── dark-appropriate red tint background */
+    --destructive-muted:       var(--color-red-muted);
+
+
+    /* ══════════════════════════════════════════════
+       §8  STATUS — semantic feedback colors on dark
+       ══════════════════════════════════════════════ */
+
+    /* ─ Success ─ */
+    --success:                 var(--color-green);
+    --success-foreground:      var(--color-ink);
+    --success-muted:           var(--color-green-muted);
+
+    /* ─ Warning ─ */
+    --warning:                 var(--color-yellow);
+    --warning-foreground:      var(--color-ink);
+    --warning-muted:           var(--color-yellow-muted);
+
+    /* ─ Info ─ */
+    --info:                    var(--color-blue);
+    --info-foreground:         var(--color-ink);
+    --info-muted:              var(--color-blue-muted);
+
+    /* ─ Disabled ─ */
+    --disabled:                var(--color-paper-faint);
+    --disabled-foreground:     var(--color-paper-muted);
+
+
+    /* ══════════════════════════════════════════════
+       §9  FORM CHROME — inputs and focus rings on dark
+       ══════════════════════════════════════════════ */
+
+    /* ── Border ── subtle border on dark surfaces */
+    --border:                  rgba(234, 246, 232, 0.12);
+
+    /* ── Input ── visible input border */
+    --input:                   rgba(234, 246, 232, 0.18);
+
+    /* ── Ring ── green focus ring (Green #14A800) */
+    --ring:                    #14A800;
+
+
+    /* ══════════════════════════════════════════════
+       §10 SIDEBAR — dark navigation sidebar
+       ══════════════════════════════════════════════ */
+
+    /* ── Sidebar fill ── dark sidebar surface */
+    --sidebar:                     #111A15;
+    --sidebar-background:          #111A15;
+
+    /* ── Sidebar text ── mist text in dark sidebar */
+    --sidebar-foreground:          #F5F5F5;
+
+    /* ── Sidebar primary ── active item (Green #14A800) */
+    --sidebar-primary:             #14A800;
+    --sidebar-primary-foreground:  #ffffff;
+
+    /* ── Sidebar accent ── hovered item on dark sidebar */
+    --sidebar-accent:              rgba(20, 168, 0, 0.18);
+    --sidebar-accent-foreground:   #4ADE80;
+
+    /* ── Sidebar border ── subtle divider on dark sidebar */
+    --sidebar-border:              rgba(234, 246, 232, 0.10);
+
+    /* ── Sidebar ring ── focus ring inside dark sidebar */
+    --sidebar-ring:                #14A800;
+
+
+    /* ══════════════════════════════════════════════
+       §11 CHARTS — data palette
+       ══════════════════════════════════════════════ */
+
+    /* ── Chart colors ── green-led palette */
+    --chart-1:  #14A800;
+    --chart-2:  #4ADE80;
+    --chart-3:  #F5F5F5;
+    --chart-4:  #22C55E;
+    --chart-5:  #15803D;
+    --chart-6:  var(--color-blue);
+    --chart-7:  var(--color-yellow);
+    --chart-8:  var(--color-sky);
+
+
+    /* ══════════════════════════════════════════════
+       §12 SCRIM — darker backdrop on dark backgrounds
+       ══════════════════════════════════════════════ */
+
+    /* ── Scrim ── very dark, near-opaque modal backdrop */
+    --scrim:  var(--color-ink-intense);
+}

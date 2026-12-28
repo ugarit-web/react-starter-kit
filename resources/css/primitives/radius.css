@@ -1,0 +1,81 @@
+/* Primitive: radius
+ * ─────────────────────────────────────────────────────────────────────────────
+ * One authored length generates the whole curve, the same way one color
+ * generates its faint → intense stops.
+ *
+ * Edit only --radius. Every named step is that length × a fixed ratio,
+ * then × --radius-scale so the entire family shrinks together between
+ * --breakpoint-sphone and --breakpoint-desktop.
+ *
+ * --radius-sharp, --radius-pill, and --radius-circle are shapes, not
+ * degrees: a square stays square and a capsule stays a capsule when the
+ * seed changes.
+ *
+ * The lab default is 0, so every degree is square. Comments on each step
+ * show the desktop size when --radius is 0.625rem (10px).
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+:root {
+    /* ── The only length ── 0.625rem (10px) is the canonical desktop seed */
+    --radius: 0.625rem;
+
+    /* ── Fluid basis ── one factor for every step, so proportions never drift */
+    --radius-fluid-min-width: var(--breakpoint-sphone);
+    --radius-fluid-max-width: var(--breakpoint-desktop);
+    --radius-fluid-floor: 0.6;
+    --radius-scale: clamp(
+        var(--radius-fluid-floor),
+        calc(var(--radius-fluid-floor) + (1 - var(--radius-fluid-floor)) * ((100vw - var(--radius-fluid-min-width)) / (var(--radius-fluid-max-width) - var(--radius-fluid-min-width)))),
+        1
+    );
+
+    /* ── Ratios ── unitless stops, analogous to a color's alpha steps */
+    --radius-ratio-hairline: 0.3;
+    --radius-ratio-subtle: 0.6;
+    --radius-ratio-soft: 1;
+    --radius-ratio-rounded: 1.4;
+    --radius-ratio-card: 1.8;
+    --radius-ratio-panel: 2.4;
+    --radius-ratio-modal: 2.8;
+    --radius-ratio-sheet: 3.6;
+    --radius-ratio-feature: 4.8;
+
+    /* ── Resolved length shared by every degree ── */
+    --radius-unit: calc(var(--radius) * var(--radius-scale));
+
+    /* ── Sharp ── square corners. Not a degree of the seed. */
+    --radius-sharp: 0;
+
+    /* ── Hairline ── 3px | micro tags, inline chips */
+    --radius-hairline: calc(var(--radius-unit) * var(--radius-ratio-hairline));
+
+    /* ── Subtle ── 6px | small controls, menu rows, checkboxes */
+    --radius-subtle: calc(var(--radius-unit) * var(--radius-ratio-subtle));
+
+    /* ── Soft ── 10px | the seed. Buttons, inputs, badges */
+    --radius-soft: calc(var(--radius-unit) * var(--radius-ratio-soft));
+
+    /* ── Rounded ── 14px | standard interactive surfaces */
+    --radius-rounded: calc(var(--radius-unit) * var(--radius-ratio-rounded));
+
+    /* ── Card ── 18px | content cards, list items */
+    --radius-card: calc(var(--radius-unit) * var(--radius-ratio-card));
+
+    /* ── Panel ── 24px | sidebar panels, dropdown menus */
+    --radius-panel: calc(var(--radius-unit) * var(--radius-ratio-panel));
+
+    /* ── Modal ── 28px | modals, dialogs */
+    --radius-modal: calc(var(--radius-unit) * var(--radius-ratio-modal));
+
+    /* ── Sheet ── 36px | bottom sheets, drawers */
+    --radius-sheet: calc(var(--radius-unit) * var(--radius-ratio-sheet));
+
+    /* ── Feature ── 48px | hero cards, feature tiles */
+    --radius-feature: calc(var(--radius-unit) * var(--radius-ratio-feature));
+
+    /* ── Pill ── capsule ends. Not a degree of the seed. */
+    --radius-pill: 9999px;
+
+    /* ── Circle ── square elements become circles. Not a degree of the seed. */
+    --radius-circle: 50%;
+}

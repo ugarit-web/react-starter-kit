@@ -1,0 +1,42 @@
+/* Color primitive: gray
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Neutral light surface color used for backgrounds, dividers, placeholders,
+ * and muted UI elements. Sits at the lightest end of the neutral scale.
+ *
+ * Base:      hsl(0 0% 97.6%) — near-white cool gray
+ * Note:      This is a very light surface gray — for dark neutrals see ink.css,
+ *            for white surfaces see paper.css.
+ *
+ * Alpha scale:
+ *   faint   10% — whisper-light wash
+ *   subtle  15% — hairline tint on surfaces
+ *   muted   25% — placeholder skeleton background
+ *   strong  50% — disabled surface
+ *   intense 75% — divider, secondary surface
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+:root {
+    /* ── Graphite ── #333333: body text, general paragraphs */
+    --color-graphite:     #333333;
+
+    /* ── Mist ── #F5F5F5: canvas background */
+    --color-mist:         #F5F5F5;
+
+    /* ── Full ── neutral mist surface gray */
+    --color-gray:         #F5F5F5;
+
+    /* ── Faint (10%) ── whisper-light wash overlay */
+    --color-gray-faint:   rgba(51, 51, 51, 0.05);
+
+    /* ── Subtle (15%) ── hairline tint on white surfaces */
+    --color-gray-subtle:  rgba(51, 51, 51, 0.10);
+
+    /* ── Muted (25%) ── skeleton loading background */
+    --color-gray-muted:   rgba(51, 51, 51, 0.25);
+
+    /* ── Strong (50%) ── disabled surface fill */
+    --color-gray-strong:  rgba(51, 51, 51, 0.50);
+
+    /* ── Intense (75%) ── divider, secondary panel surface */
+    --color-gray-intense: rgba(51, 51, 51, 0.75);
+}
