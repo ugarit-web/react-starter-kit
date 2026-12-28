@@ -42,7 +42,7 @@
        ══════════════════════════════════════════════ */
 
    /* ── Card ── default card / panel surface (White #FFFFFF) */
-   --card: #FFFFFF;
+   --card: #ffffff;
 
    /* ── Card foreground ── text on cards (Graphite #333333) */
    --card-foreground: #333333;
@@ -62,10 +62,10 @@
    --primary: #14A800;
 
    /* ── Primary foreground ── text on primary buttons */
-   --primary-foreground: #FFFFFF;
+   --primary-foreground: #ffffff;
 
    /* ── Primary hover ── darkened green on hover */
-   --primary-hover: #129300;
+   --primary-hover: #118F00;
 
    /* ── Primary pressed ── pressed / active state */
    --primary-pressed: #0E7700;
@@ -175,7 +175,7 @@
 
    /* ── Sidebar primary ── active nav item fill (Green #14A800) */
    --sidebar-primary: #14A800;
-   --sidebar-primary-foreground: #FFFFFF;
+   --sidebar-primary-foreground: #ffffff;
 
    /* ── Sidebar accent ── hovered nav item background (Green wash #EAF6E8) */
    --sidebar-accent: #EAF6E8;

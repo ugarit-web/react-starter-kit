@@ -18,16 +18,19 @@
     --color-primary-foreground: var(--primary-foreground);
     --color-primary-hover: var(--primary-hover);
     --color-primary-pressed: var(--primary-pressed);
+    --color-primary-active: var(--primary-pressed);
 
     --color-secondary: var(--secondary);
     --color-secondary-foreground: var(--secondary-foreground);
     --color-secondary-hover: var(--secondary-hover);
+    --color-secondary-active: var(--secondary-hover);
 
     --color-muted: var(--muted);
     --color-muted-foreground: var(--muted-foreground);
 
     --color-accent: var(--accent);
     --color-accent-foreground: var(--accent-foreground);
+    --color-accent-active: var(--accent);
 
     --color-destructive: var(--destructive);
     --color-destructive-foreground: var(--destructive-foreground);

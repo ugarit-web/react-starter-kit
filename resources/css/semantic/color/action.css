@@ -8,8 +8,8 @@
 
     /* ── Primary ── high-priority call-to-action button */
     --action-primary-rest:             var(--primary);
-    --action-primary-hover:            var(--color-orange-strong);
-    --action-primary-pressed:          var(--color-orange-intense);
+    --action-primary-hover:            var(--primary-hover);
+    --action-primary-pressed:          var(--primary-pressed);
     --action-primary-foreground:       var(--primary-foreground);
 
     /* ── Secondary ── medium-priority alternate action */

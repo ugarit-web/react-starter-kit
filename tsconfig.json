@@ -107,8 +107,12 @@
         /* Completeness */
         // "skipDefaultLibCheck": true,                      /* Skip type checking .d.ts files that are included with TypeScript. */
         "skipLibCheck": true /* Skip type checking all .d.ts files. */,
+        "resolveJsonModule": true,
+        "types": ["vite/client"],
         "paths": {
-            "@/*": ["./resources/js/*"]
+            "@/*": ["./resources/js/*"],
+            "@artifact/*": ["./resources/js/artifacts/*"],
+            "@app/*": ["./resources/js/apps/*"]
         },
         "jsx": "react-jsx"
     },
@@ -116,5 +120,8 @@
         "resources/js/**/*.ts",
         "resources/js/**/*.d.ts",
         "resources/js/**/*.tsx"
+    ],
+    "exclude": [
+        "node_modules"
     ]
 }

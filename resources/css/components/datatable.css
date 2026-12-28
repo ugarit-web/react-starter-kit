@@ -1,0 +1,234 @@
+/* Ugarit Design System — Shared DataTable Styles
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Pure Tailwind CSS v4 component layer shared by BOTH Vue (`table/data/*.vue`)
+ * and React (`datatable/*.tsx`). One `@apply` statement per selector.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+@layer components {
+    /* ── Root, Toolbar & Table Surface ── */
+    .dt-root {
+        @apply flex min-h-fit max-h-full flex-col gap-4;
+    }
+
+    .dt-toolbar {
+        @apply sticky top-0 z-10 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3;
+    }
+
+    .dt-toolbar-actions {
+        @apply flex min-w-0 shrink-0 items-center gap-2 sm:ms-auto;
+    }
+
+    .dt-surface {
+        @apply flex min-h-0 flex-1 flex-col overflow-hidden rounded-md border;
+    }
+
+    .dt-empty {
+        @apply h-24 text-center;
+    }
+
+    /* ── Smart Search Bar ── */
+    .dt-search-group {
+        @apply flex w-full min-w-0 flex-1 flex-col gap-2 sm:max-w-xl sm:flex-row sm:items-center;
+    }
+
+    .dt-search-scope {
+        @apply h-9 w-full shrink-0 sm:w-44;
+    }
+
+    .dt-search-field {
+        @apply relative flex-1;
+    }
+
+    .dt-search-icon {
+        @apply pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground;
+    }
+
+    .dt-search-input {
+        @apply h-9 ps-9 pe-10;
+    }
+
+    .dt-search-input-filled {
+        @apply h-9 ps-9 pe-[4.5rem];
+    }
+
+    .dt-search-actions {
+        @apply absolute end-1 top-1/2 flex -translate-y-1/2 items-center gap-0.5;
+    }
+
+    .dt-search-clear {
+        @apply size-7 text-muted-foreground hover:text-foreground;
+    }
+
+    .dt-search-case {
+        @apply size-7 text-muted-foreground hover:text-foreground;
+    }
+
+    .dt-search-case-active {
+        @apply size-7 bg-primary/15 text-primary hover:bg-primary/20;
+    }
+
+    /* ── Toolbar Triggers & Popover Panels ── */
+    .dt-trigger-btn {
+        @apply h-9 gap-2;
+    }
+
+    .dt-trigger-label {
+        @apply max-w-40 truncate;
+    }
+
+    .dt-trigger-badge {
+        @apply rounded-sm px-1.5 font-normal tabular-nums;
+    }
+
+    .dt-popover-panel {
+        @apply flex max-h-[min(85dvh,28rem)] w-[min(100vw-2rem,22rem)] flex-col overflow-hidden p-0;
+    }
+
+    .dt-columns-panel {
+        @apply flex max-h-[min(70dvh,20rem)] w-[min(100vw-2rem,16rem)] flex-col overflow-hidden p-0;
+    }
+
+    .dt-panel-header {
+        @apply shrink-0 border-b px-4 py-3 text-start;
+    }
+
+    .dt-panel-title {
+        @apply text-sm font-semibold;
+    }
+
+    .dt-panel-description {
+        @apply text-xs text-muted-foreground;
+    }
+
+    .dt-panel-body {
+        @apply min-h-0 flex-1 space-y-5 overflow-y-auto px-4 py-4;
+    }
+
+    .dt-columns-body {
+        @apply min-h-0 flex-1 space-y-2.5 overflow-y-auto px-4 py-4;
+    }
+
+    .dt-panel-footer {
+        @apply flex shrink-0 items-center justify-between gap-2 border-t px-4 py-3;
+    }
+
+    .dt-panel-action-btn {
+        @apply h-8;
+    }
+
+    /* ── Filter & Sort Panel Content ── */
+    .dt-section {
+        @apply space-y-3;
+    }
+
+    .dt-section-header {
+        @apply flex items-center justify-between;
+    }
+
+    .dt-section-title {
+        @apply text-sm font-semibold;
+    }
+
+    .dt-clear-sort-btn {
+        @apply h-7 gap-1 px-2 text-xs text-muted-foreground;
+    }
+
+    .dt-field-grid {
+        @apply grid gap-3;
+    }
+
+    .dt-field-group {
+        @apply grid gap-2;
+    }
+
+    .dt-facet-label {
+        @apply text-xs font-medium text-muted-foreground;
+    }
+
+    .dt-facet-row {
+        @apply flex items-center justify-between gap-2;
+    }
+
+    .dt-facet-option {
+        @apply flex items-center gap-2;
+    }
+
+    .dt-facet-count {
+        @apply font-mono text-xs text-muted-foreground;
+    }
+
+    .dt-column-row {
+        @apply flex items-center gap-2;
+    }
+
+    /* ── Column Headers ── */
+    .dt-header {
+        @apply flex items-center;
+    }
+
+    .dt-header-static {
+        @apply text-sm font-medium text-foreground;
+    }
+
+    .dt-header-btn {
+        @apply inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-foreground outline-none transition-colors hover:text-foreground/80 focus-visible:ring-1 focus-visible:ring-ring/20 data-[state=open]:text-foreground;
+    }
+
+    .dt-header-icon {
+        @apply size-3.5 shrink-0 text-muted-foreground;
+    }
+
+    .dt-header-icon-idle {
+        @apply size-3.5 shrink-0 text-muted-foreground/50;
+    }
+
+    .dt-header-menu-icon {
+        @apply me-2 size-3.5 text-muted-foreground/70;
+    }
+
+    /* ── Pagination Bar ── */
+    .dt-pagination {
+        @apply flex flex-col gap-4 px-2 lg:flex-row lg:items-center lg:justify-between;
+    }
+
+    .dt-pagination-summary {
+        @apply flex-1 text-center text-sm text-muted-foreground lg:text-start;
+    }
+
+    .dt-pagination-controls {
+        @apply flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-center lg:gap-8;
+    }
+
+    .dt-pagination-group {
+        @apply flex items-center justify-center gap-2;
+    }
+
+    .dt-pagination-label {
+        @apply text-sm font-medium;
+    }
+
+    .dt-pagination-select {
+        @apply h-8 w-[70px];
+    }
+
+    .dt-pagination-info {
+        @apply flex min-w-[100px] items-center justify-center text-sm font-medium;
+    }
+
+    .dt-pagination-buttons {
+        @apply flex items-center gap-2;
+    }
+
+    .dt-pagination-btn {
+        @apply size-8 p-0;
+    }
+
+    .dt-pagination-btn-edge {
+        @apply hidden size-8 p-0 lg:flex;
+    }
+
+    .dt-pagination-icon {
+        @apply size-4 rtl:rotate-180;
+    }
+}

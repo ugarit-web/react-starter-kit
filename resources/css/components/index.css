@@ -1,0 +1,9 @@
+/* Ugarit Design System — Shared Component Styles Layer
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Framework-agnostic component stylesheets shared between Vue and React apps
+ * through the unified `resources/css` design system source of truth.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+@import './sidebar.css';
+@import './datatable.css';

@@ -21,6 +21,28 @@
         'Segoe UI',
         sans-serif;
 
+    /* ── Arabic ── prioritized Arabic IBM Plex stack */
+    --font-family-arabic:
+        'IBM Plex Sans Arabic',
+        'IBM Plex Sans',
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        sans-serif;
+
+    /* ── Latin ── prioritized English/Latin IBM Plex stack */
+    --font-family-latin:
+        'IBM Plex Sans',
+        'IBM Plex Sans Arabic',
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        sans-serif;
+
     /* ── Mono ── code blocks, kbd shortcuts, technical content */
     --font-family-mono:
         'IBM Plex Mono',
@@ -39,4 +61,17 @@
         Georgia,
         'Times New Roman',
         serif;
+}
+
+/* Dynamically prioritize the corresponding IBM Plex flavor based on document direction or language */
+:root[dir='rtl'],
+[dir='rtl'],
+:lang(ar) {
+    --font-family-primary: var(--font-family-arabic);
+}
+
+:root[dir='ltr'],
+[dir='ltr'],
+:lang(en) {
+    --font-family-primary: var(--font-family-latin);
 }

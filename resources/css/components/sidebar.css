@@ -1,0 +1,79 @@
+/* Ugarit Design System — Shared Sidebar & Drilldown Navigation Styles
+ * ─────────────────────────────────────────────────────────────────────────────
+ * 100% pure Tailwind CSS v4 + tw-animate-css component layer shared by BOTH
+ * Vue (`Sidebar.vue`, `NavDrilldown.vue`) and React (`sidebar.tsx`, `NavDrilldown.tsx`).
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+:root {
+    --sidebar-width: 16rem;
+    --sidebar-width-mobile: 18rem;
+    --sidebar-width-icon: 3rem;
+}
+
+@layer components {
+    /* ── Core Sidebar Layout (shared by Sidebar.vue & sidebar.tsx) ── */
+    .sidebar-static {
+        @apply flex h-full w-(--sidebar-width) flex-col bg-sidebar text-sidebar-foreground;
+    }
+
+    .sidebar-mobile {
+        @apply w-(--sidebar-width-mobile) bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden;
+    }
+
+    .sidebar-root {
+        @apply hidden text-sidebar-foreground md:flex;
+    }
+
+    .sidebar-spacer {
+        @apply relative h-svh w-(--sidebar-width) bg-transparent transition-[width] duration-200 ease-linear group-data-[collapsible=offcanvas]:w-0 group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[variant=floating]:group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4)))] group-data-[variant=inset]:group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4)))];
+    }
+
+    .sidebar-panel {
+        @apply fixed inset-y-0 start-0 z-10 hidden h-svh w-(--sidebar-width) border-e transition-[inset-inline-start,width] duration-200 ease-linear md:flex group-data-[collapsible=offcanvas]:start-[calc(var(--sidebar-width)*-1)] group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[variant=floating]:border-e-0 group-data-[variant=floating]:p-2 group-data-[variant=floating]:group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)] group-data-[variant=inset]:border-e-0 group-data-[variant=inset]:p-2 group-data-[variant=inset]:group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)];
+    }
+
+    .sidebar-inner {
+        @apply flex h-full w-full flex-col bg-sidebar group-data-[variant=floating]:rounded-panel group-data-[variant=floating]:border group-data-[variant=floating]:border-sidebar-border group-data-[variant=floating]:shadow-sm;
+    }
+
+    /* ── Drilldown Navigation (shared by NavDrilldown.vue & NavDrilldown.tsx) ── */
+    .drill-stage {
+        @apply grid min-w-0 overflow-hidden;
+    }
+
+    .drill-pane {
+        @apply col-start-1 row-start-1 min-w-0 overflow-x-hidden;
+    }
+
+    .sidebar-active-dot {
+        @apply size-1.5 shrink-0 rounded-full bg-primary shadow-sm shadow-primary/50;
+    }
+
+    /* Vue <Transition> drilldown classes */
+    .drill-forward-enter-active,
+    .drill-forward-leave-active,
+    .drill-back-enter-active,
+    .drill-back-leave-active {
+        @apply transition-all duration-300 ease-out;
+    }
+
+    .drill-forward-enter-from,
+    .drill-back-leave-to {
+        @apply translate-x-3 opacity-0 rtl:-translate-x-3;
+    }
+
+    .drill-forward-leave-to,
+    .drill-back-enter-from {
+        @apply -translate-x-3 opacity-0 rtl:translate-x-3;
+    }
+
+    /* React drilldown animations (logical start/end via tw-animate-css) */
+    .drill-pane-forward {
+        @apply animate-in fade-in slide-in-from-end-3 duration-300 ease-out;
+    }
+
+    .drill-pane-back {
+        @apply animate-in fade-in slide-in-from-start-3 duration-300 ease-out;
+    }
+}

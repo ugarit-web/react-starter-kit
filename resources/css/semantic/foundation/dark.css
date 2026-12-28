@@ -9,12 +9,12 @@
  * Structure mirrors foundation/light.css exactly (same sections, same order).
  *
  * Sections:
- *   §1  Canvas        — inverted background (ink) and foreground (paper)
- *   §2  Surface       — dark card / panel surfaces (paper-faint overlays)
- *   §3  Brand / Primary — brand color unchanged (orange stays orange)
- *   §4  Secondary     — secondary action stays soft black (#212121)
+ *   §1  Canvas        — inverted background (ink) and foreground (mist)
+ *   §2  Surface       — dark card / panel surfaces
+ *   §3  Brand / Primary — brand CTA fill (Green #14A800)
+ *   §4  Secondary     — secondary action stays soft surface
  *   §5  Muted / Ghost — de-emphasized fills on dark
- *   §6  Accent        — softer accent on dark (lilac-muted)
+ *   §6  Accent        — softer green accent on dark
  *   §7  Destructive   — same red, same usage
  *   §8  Semantic status — success, warning, info, disabled on dark
  *   §9  Form chrome   — input border and ring on dark
@@ -30,7 +30,7 @@
        ══════════════════════════════════════════════ */
 
     /* ── Background ── deep ink (near-black) as the page canvas */
-    --background:              #0E1612;
+    --background:              #111A15;
 
     /* ── Foreground ── mist text on dark canvas */
     --foreground:              #F5F5F5;
@@ -61,13 +61,13 @@
     --primary:                 #14A800;
 
     /* ── Primary foreground ── white text on primary buttons */
-    --primary-foreground:      #FFFFFF;
+    --primary-foreground:      #ffffff;
 
     /* ── Primary hover ── lighter green for hover on dark */
-    --primary-hover:           #17BF00;
+    --primary-hover:           #22C55E;
 
     /* ── Primary pressed ── solid green */
-    --primary-pressed:         #14A800;
+    --primary-pressed:         #16A34A;
 
 
     /* ══════════════════════════════════════════════
@@ -100,7 +100,7 @@
        ══════════════════════════════════════════════ */
 
     /* ── Accent ── soft green wash tint on dark */
-    --accent:                  rgba(20, 168, 0, 0.18);
+    --accent:                  var(--color-green);
 
     /* ── Accent foreground ── bright green text */
     --accent-foreground:       #4ADE80;
@@ -174,7 +174,7 @@
 
     /* ── Sidebar primary ── active item (Green #14A800) */
     --sidebar-primary:             #14A800;
-    --sidebar-primary-foreground:  #FFFFFF;
+    --sidebar-primary-foreground:  #ffffff;
 
     /* ── Sidebar accent ── hovered item on dark sidebar */
     --sidebar-accent:              rgba(20, 168, 0, 0.18);
