@@ -5,20 +5,31 @@ require getenv('UGARIT_INSTALLER_AUTOLOADER') ?: __DIR__.'/vendor/autoload.php';
 use Ugarit\Chisel\Chisel;
 use Ugarit\Chisel\Question;
 use Ugarit\Prompts\Support\Logger;
+use Symfony\Component\Process\Exception\ProcessTimedOutException;
 use Symfony\Component\Process\Process;
 
 use function Ugarit\Prompts\task;
 
 function chiselRun(array $command, string $label, bool $ignoreFailure = false): void
 {
+    $timedOut = false;
+
     $process = task(
         label: $label,
         keepSummary: true,
-        callback: function (Logger $logger) use ($command, $ignoreFailure) {
-            $process = new Process($command);
-            $process->run(function ($type, $line) use ($logger) {
-                $logger->line($line);
-            });
+        callback: function (Logger $logger) use ($command, $ignoreFailure, &$timedOut) {
+            $process = (new Process($command))->setTimeout(300);
+
+            try {
+                $process->run(function ($type, $line) use ($logger) {
+                    $logger->line($line);
+                });
+            } catch (ProcessTimedOutException) {
+                $timedOut = true;
+                $logger->warning(implode(' ', $command).' (timed out after 300s — skipped)');
+
+                return $process;
+            }
 
             if ($process->isSuccessful()) {
                 $logger->success(implode(' ', $command));
@@ -40,7 +51,7 @@ function chiselRun(array $command, string $label, bool $ignoreFailure = false): 
         },
     );
 
-    if (! $process->isSuccessful() && ! $ignoreFailure) {
+    if (! $timedOut && ! $process->isSuccessful() && ! $ignoreFailure) {
         exit($process->getExitCode());
     }
 }
@@ -128,7 +139,7 @@ return Chisel::script(__DIR__)
 
             $c->files(
                 'apps/auth/src/Actions/Fortify/CreateNewUser.php',
-                'apps/auth/src/Http/Responses/RegisterResponse.php',
+                'app/Http/Responses/RegisterResponse.php',
                 $paths['register'],
                 'tests/Feature/Auth/RegistrationTest.php',
             )->delete();
@@ -156,7 +167,7 @@ return Chisel::script(__DIR__)
             )->removeSection('email-verification');
 
             $c->files(
-                'apps/auth/src/Http/Responses/VerifyEmailResponse.php',
+                'app/Http/Responses/VerifyEmailResponse.php',
                 $paths['verify_email'],
                 'tests/Feature/Auth/EmailVerificationTest.php',
                 'tests/Feature/Auth/VerificationNotificationTest.php',
@@ -245,7 +256,7 @@ return Chisel::script(__DIR__)
 
             $c->files(...[
                 ...$paths['passkey_files'],
-                'apps/auth/src/Http/Responses/PasskeyLoginResponse.php',
+                'app/Http/Responses/PasskeyLoginResponse.php',
                 'artifacts/authentication/database/migrations/2026_11_05_194000_create_passkeys_table.php',
             ])->delete();
         },
