@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import { toDisplayString } from '@/lib/formatValue';
 import { Eye, SquareArrowOutUpLeft } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
@@ -59,8 +60,8 @@ export function EntityShowDialog({
     const [open, setOpen] = useState(false);
 
     const modelSingular = t(`${artifact}::${entity}.singular`);
-    const entityLabel = String(
-        record?.name ?? record?.title ?? record?.code ?? record?.id ?? '',
+    const entityLabel = toDisplayString(
+        record?.name ?? record?.title ?? record?.code ?? record?.id,
     );
 
     const title = t('presentation.show.title', {

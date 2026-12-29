@@ -86,9 +86,15 @@ return [
 
     'git' => [
         'organization' => env('UGARIT_GIT_ORG', 'ugarit-web'),
-        'artifacts_organization' => env('UGARIT_GIT_ARTIFACTS_ORG', 'ugarit-artifacts'),
+        'artifacts_organization' => env('UGARIT_GIT_ARTIFACTS_ORG', env('UGARIT_GIT_ORG', 'ugarit-web')),
         'repo_prefix' => env('UGARIT_GIT_REPO_PREFIX', ''),
-        'visibility' => env('UGARIT_GIT_VISIBILITY', 'public'),
+        'prefixes' => [
+            'artifact' => env('UGARIT_GIT_BACKEND_ARTIFACT_PREFIX', 'backend-artifact-'),
+            'app' => env('UGARIT_GIT_BACKEND_APP_PREFIX', 'backend-app-'),
+            'ui-artifact' => env('UGARIT_GIT_FRONTEND_ARTIFACT_PREFIX', 'frontend-artifact-'),
+            'ui-app' => env('UGARIT_GIT_FRONTEND_APP_PREFIX', 'frontend-app-'),
+        ],
+        'visibility' => env('UGARIT_GIT_VISIBILITY', 'private'),
     ],
 
 ];

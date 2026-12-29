@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { useLocale } from '@/hooks/use-locale';
+import { toDisplayString } from '@/lib/formatValue';
 import type { SharedLocale } from '@/lib/i18n';
 import { format, since } from '@/lib/time';
 import { DataTable } from '../DataTable';
@@ -119,7 +120,7 @@ export function EntityTranslationsTable({
                         <div className="font-semibold">
                             {value === null || value === undefined || value === ''
                                 ? '—'
-                                : String(value)}
+                                : toDisplayString(value)}
                         </div>
                     );
                 },

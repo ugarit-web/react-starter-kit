@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Pagination } from '@/components/ui/pagination';
 import { useLocale } from '@/hooks/use-locale';
+import { toDisplayString } from '@/lib/formatValue';
 
 type RecordItem = Record<string, unknown>;
 
@@ -67,7 +68,7 @@ function formatCell(value: unknown): string {
         return JSON.stringify(value);
     }
 
-    return String(value);
+    return toDisplayString(value);
 }
 
 /**
@@ -111,7 +112,9 @@ export function ResourceIndexPage({
                 enableSorting: false,
                 header: t('actions.actions'),
                 cell: ({ row }) => {
-                    const id = String(row.original.id ?? row.original.code ?? '');
+                    const id = toDisplayString(
+                        row.original.id ?? row.original.code,
+                    );
                     if (!id) {
                         return null;
                     }

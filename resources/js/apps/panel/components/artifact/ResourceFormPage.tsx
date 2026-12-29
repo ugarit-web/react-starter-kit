@@ -10,6 +10,7 @@ import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useLocale } from '@/hooks/use-locale';
 import { useToast } from '@/hooks/use-toast';
+import { toDisplayString } from '@/lib/formatValue';
 
 interface ResourceFormPageProps {
     artifact: string;
@@ -55,8 +56,7 @@ export function ResourceFormPage({
         if (typeof value === 'boolean') {
             initialState[key] = value;
         } else {
-            initialState[key] =
-                value === null || value === undefined ? '' : String(value);
+            initialState[key] = toDisplayString(value);
         }
     }
 

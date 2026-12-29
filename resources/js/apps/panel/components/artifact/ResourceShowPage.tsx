@@ -3,6 +3,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useLocale } from '@/hooks/use-locale';
+import { toDisplayString } from '@/lib/formatValue';
 
 interface ResourceShowPageProps {
     artifact: string;
@@ -80,11 +81,7 @@ export function ResourceShowPage({
                                         {key.replaceAll('_', ' ')}
                                     </dt>
                                     <dd className="break-words text-sm">
-                                        {value === null || value === undefined
-                                            ? '—'
-                                            : typeof value === 'object'
-                                              ? JSON.stringify(value)
-                                              : String(value)}
+                                        {toDisplayString(value, '—')}
                                     </dd>
                                 </div>
                             ))}

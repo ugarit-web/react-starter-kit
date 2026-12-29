@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { useLocale } from '@/hooks/use-locale';
 import { format, since } from '@/lib/time';
+import { toDisplayString } from '@/lib/formatValue';
 import { DataTable } from '../DataTable';
 import { DataTableColumnHeader } from '../datatable/DataTableColumnHeader';
 import { EntityDestroyDialog } from './EntityDestroyDialog';
@@ -133,13 +134,7 @@ export function EntityReadTable({
                             </div>
                         );
                     }
-                    if (typeof value === 'object') {
-                        const obj = value as Record<string, unknown>;
-                        return String(
-                            obj.name ?? obj.title ?? obj.code ?? JSON.stringify(obj),
-                        );
-                    }
-                    return String(value);
+                    return toDisplayString(value);
                 },
             };
         });
@@ -155,7 +150,9 @@ export function EntityReadTable({
                 </div>
             ),
             cell: ({ row }) => {
-                const id = String(row.original.id ?? row.original.code ?? '');
+                const id = toDisplayString(
+                    row.original.id ?? row.original.code,
+                );
                 const url =
                     baseUrl && id
                         ? `${baseUrl.replace(/\/$/, '')}/${id}`
