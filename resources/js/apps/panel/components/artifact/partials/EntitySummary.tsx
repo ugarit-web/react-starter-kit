@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useLocale } from '@/hooks/use-locale';
 import { format, since } from '@/lib/time';
+import { toDisplayString } from '@/lib/formatValue';
 import type {
     EntityFieldDefinition,
     EntityFieldKind,
@@ -113,15 +114,10 @@ export function EntitySummary({
                 : t('statuses.activation.inactive');
         }
         if (field.kind === 'date' || field.kind === 'datetime') {
-            return format(String(value), locale) || String(value);
+            const raw = toDisplayString(value);
+            return format(raw, locale) || raw;
         }
-        if (typeof value === 'object') {
-            const obj = value as Record<string, unknown>;
-            return String(
-                obj.name ?? obj.title ?? obj.code ?? JSON.stringify(obj),
-            );
-        }
-        return String(value);
+        return toDisplayString(value);
     };
 
     const createdAt =

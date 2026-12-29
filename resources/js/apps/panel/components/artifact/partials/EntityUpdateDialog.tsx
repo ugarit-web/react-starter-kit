@@ -15,6 +15,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useLocale } from '@/hooks/use-locale';
+import { toDisplayString } from '@/lib/formatValue';
 
 export interface EntityUpdateDialogProps {
     artifact: string;
@@ -57,7 +58,7 @@ export function EntityUpdateDialog({
 
     const initialData: Record<string, string> = {};
     for (const [key, val] of editableEntries) {
-        initialData[key] = val === null || val === undefined ? '' : String(val);
+        initialData[key] = toDisplayString(val);
     }
 
     const form = useForm<Record<string, string>>(initialData);

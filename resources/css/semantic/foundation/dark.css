@@ -100,7 +100,7 @@
        ══════════════════════════════════════════════ */
 
     /* ── Accent ── soft green wash tint on dark */
-    --accent:                  var(--color-green);
+    --accent:                  rgba(20, 168, 0, 0.18);
 
     /* ── Accent foreground ── bright green text */
     --accent-foreground:       #4ADE80;

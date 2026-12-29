@@ -51,10 +51,7 @@ return [
     |
     */
 
-    'providers' => [
-        // Ugarit\Artifacts\Geography\Providers\GeographyServiceProvider::class,
-        // Ugarit\Artifacts\I18n\Providers\I18nServiceProvider::class,
-    ],
+    'providers' => [],
 
     /*
     |--------------------------------------------------------------------------
@@ -67,8 +64,37 @@ return [
     */
 
     'artifacts' => [
-        // 'geography' => true,
-        // 'i18n' => true,
+        'cache' => true,
+        'i18n' => true,
+        'l10n' => true,
+        'geography' => true,
+        'queues' => true,
+        'users' => true,
+        'authentication' => true,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Monorepo & Organization Git Synchronization
+    |--------------------------------------------------------------------------
+    |
+    | Non-secret GitHub organization mapping used by `php scribe git:*` and
+    | `php scribe artifact:*` commands to split, publish, and pull standalone
+    | artifact repositories while keeping the starter kit as a unified monorepo.
+    |
+    */
+
+    'git' => [
+        'organization' => env('UGARIT_GIT_ORG', 'ugarit-web'),
+        'artifacts_organization' => env('UGARIT_GIT_ARTIFACTS_ORG', env('UGARIT_GIT_ORG', 'ugarit-web')),
+        'repo_prefix' => env('UGARIT_GIT_REPO_PREFIX', ''),
+        'prefixes' => [
+            'artifact' => env('UGARIT_GIT_BACKEND_ARTIFACT_PREFIX', 'backend-artifact-'),
+            'app' => env('UGARIT_GIT_BACKEND_APP_PREFIX', 'backend-app-'),
+            'ui-artifact' => env('UGARIT_GIT_FRONTEND_ARTIFACT_PREFIX', 'frontend-artifact-'),
+            'ui-app' => env('UGARIT_GIT_FRONTEND_APP_PREFIX', 'frontend-app-'),
+        ],
+        'visibility' => env('UGARIT_GIT_VISIBILITY', 'private'),
     ],
 
 ];

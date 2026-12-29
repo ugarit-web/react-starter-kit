@@ -25,6 +25,7 @@ import {
     TableRow,
 } from '@/components/ui/table';
 import { useLocale } from '@/hooks/use-locale';
+import { toDisplayString } from '@/lib/formatValue';
 import { DataTablePagination } from './datatable/DataTablePagination';
 import { DataTableToolbar } from './datatable/DataTableToolbar';
 import { GLOBAL_SEARCH_SCOPE } from './datatable/DataTableToolbarSearch';
@@ -70,8 +71,7 @@ function matchesQuery(
         return false;
     }
 
-    const haystack =
-        typeof value === 'object' ? JSON.stringify(value) : String(value);
+    const haystack = toDisplayString(value);
 
     return caseSensitive
         ? haystack.includes(query)
