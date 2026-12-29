@@ -14,6 +14,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useLocale } from '@/hooks/use-locale';
+import { login, register } from '@/routes';
 
 /**
  * Welcome Page — Ugarit React Web Application
@@ -25,11 +26,11 @@ import { useLocale } from '@/hooks/use-locale';
 export default function Welcome() {
     const page = usePage<{ auth?: { user?: unknown } }>();
     const user = page.props.auth?.user ?? null;
-    const { locale, isRtl, dir, t } = useLocale();
+    const { isRtl, dir, t } = useLocale();
 
     const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
-    const loginHref = `/${locale}/login`;
-    const registerHref = `/${locale}/register`;
+    const loginHref = login();
+    const registerHref = register();
 
     const pillars = [
         {
