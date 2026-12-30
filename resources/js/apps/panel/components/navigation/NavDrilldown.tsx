@@ -67,7 +67,11 @@ const ARTIFACT_GROUPS: GroupDefinition[] = [
                 href: '/panel/artifact/i18n',
                 icon: Globe,
                 entities: [
-                    { slug: 'language', title: 'Languages', href: '/panel/artifact/i18n/language' },
+                    {
+                        slug: 'language',
+                        title: 'Languages',
+                        href: '/panel/artifact/i18n/language',
+                    },
                 ],
             },
             {
@@ -76,7 +80,11 @@ const ARTIFACT_GROUPS: GroupDefinition[] = [
                 href: '/panel/artifact/l10n',
                 icon: Globe,
                 entities: [
-                    { slug: 'locale', title: 'Locales', href: '/panel/artifact/l10n/locale' },
+                    {
+                        slug: 'locale',
+                        title: 'Locales',
+                        href: '/panel/artifact/l10n/locale',
+                    },
                 ],
             },
             {
@@ -85,11 +93,31 @@ const ARTIFACT_GROUPS: GroupDefinition[] = [
                 href: '/panel/artifact/geography',
                 icon: Globe,
                 entities: [
-                    { slug: 'country', title: 'Countries', href: '/panel/artifact/geography/country' },
-                    { slug: 'governorate', title: 'Governorates', href: '/panel/artifact/geography/governorate' },
-                    { slug: 'city', title: 'Cities', href: '/panel/artifact/geography/city' },
-                    { slug: 'district', title: 'Districts', href: '/panel/artifact/geography/district' },
-                    { slug: 'location', title: 'Locations', href: '/panel/artifact/geography/location' },
+                    {
+                        slug: 'country',
+                        title: 'Countries',
+                        href: '/panel/artifact/geography/country',
+                    },
+                    {
+                        slug: 'governorate',
+                        title: 'Governorates',
+                        href: '/panel/artifact/geography/governorate',
+                    },
+                    {
+                        slug: 'city',
+                        title: 'Cities',
+                        href: '/panel/artifact/geography/city',
+                    },
+                    {
+                        slug: 'district',
+                        title: 'Districts',
+                        href: '/panel/artifact/geography/district',
+                    },
+                    {
+                        slug: 'location',
+                        title: 'Locations',
+                        href: '/panel/artifact/geography/location',
+                    },
                 ],
             },
             {
@@ -98,10 +126,26 @@ const ARTIFACT_GROUPS: GroupDefinition[] = [
                 href: '/panel/artifact/taxonomy',
                 icon: FolderKanban,
                 entities: [
-                    { slug: 'group', title: 'Groups', href: '/panel/artifact/taxonomy/group' },
-                    { slug: 'type', title: 'Types', href: '/panel/artifact/taxonomy/type' },
-                    { slug: 'behavior', title: 'Behaviors', href: '/panel/artifact/taxonomy/behavior' },
-                    { slug: 'classification', title: 'Classifications', href: '/panel/artifact/taxonomy/classification' },
+                    {
+                        slug: 'group',
+                        title: 'Groups',
+                        href: '/panel/artifact/taxonomy/group',
+                    },
+                    {
+                        slug: 'type',
+                        title: 'Types',
+                        href: '/panel/artifact/taxonomy/type',
+                    },
+                    {
+                        slug: 'behavior',
+                        title: 'Behaviors',
+                        href: '/panel/artifact/taxonomy/behavior',
+                    },
+                    {
+                        slug: 'classification',
+                        title: 'Classifications',
+                        href: '/panel/artifact/taxonomy/classification',
+                    },
                 ],
             },
             {
@@ -110,8 +154,16 @@ const ARTIFACT_GROUPS: GroupDefinition[] = [
                 href: '/panel/artifact/registry',
                 icon: Boxes,
                 entities: [
-                    { slug: 'artifact', title: 'Artifacts', href: '/panel/artifact/registry/artifact' },
-                    { slug: 'model', title: 'Models', href: '/panel/artifact/registry/model' },
+                    {
+                        slug: 'artifact',
+                        title: 'Artifacts',
+                        href: '/panel/artifact/registry/artifact',
+                    },
+                    {
+                        slug: 'model',
+                        title: 'Models',
+                        href: '/panel/artifact/registry/model',
+                    },
                 ],
             },
         ],
@@ -128,8 +180,16 @@ const ARTIFACT_GROUPS: GroupDefinition[] = [
                 href: '/panel/artifact/identity',
                 icon: Users,
                 entities: [
-                    { slug: 'actor', title: 'Actors', href: '/panel/artifact/identity/actor' },
-                    { slug: 'entity', title: 'Entities', href: '/panel/artifact/identity/entity' },
+                    {
+                        slug: 'actor',
+                        title: 'Actors',
+                        href: '/panel/artifact/identity/actor',
+                    },
+                    {
+                        slug: 'entity',
+                        title: 'Entities',
+                        href: '/panel/artifact/identity/entity',
+                    },
                 ],
             },
             {
@@ -138,10 +198,26 @@ const ARTIFACT_GROUPS: GroupDefinition[] = [
                 href: '/panel/artifact/authentication',
                 icon: KeyRound,
                 entities: [
-                    { slug: 'credential', title: 'Credentials', href: '/panel/artifact/authentication/credential' },
-                    { slug: 'password', title: 'Passwords', href: '/panel/artifact/authentication/password' },
-                    { slug: 'login-audit', title: 'Login Audits', href: '/panel/artifact/authentication/login-audit' },
-                    { slug: 'personal-access-token', title: 'Access Tokens', href: '/panel/artifact/authentication/personal-access-token' },
+                    {
+                        slug: 'credential',
+                        title: 'Credentials',
+                        href: '/panel/artifact/authentication/credential',
+                    },
+                    {
+                        slug: 'password',
+                        title: 'Passwords',
+                        href: '/panel/artifact/authentication/password',
+                    },
+                    {
+                        slug: 'login-audit',
+                        title: 'Login Audits',
+                        href: '/panel/artifact/authentication/login-audit',
+                    },
+                    {
+                        slug: 'personal-access-token',
+                        title: 'Access Tokens',
+                        href: '/panel/artifact/authentication/personal-access-token',
+                    },
                 ],
             },
             {
@@ -150,11 +226,31 @@ const ARTIFACT_GROUPS: GroupDefinition[] = [
                 href: '/panel/artifact/authorization',
                 icon: ShieldCheck,
                 entities: [
-                    { slug: 'role', title: 'Roles', href: '/panel/artifact/authorization/role' },
-                    { slug: 'permission', title: 'Permissions', href: '/panel/artifact/authorization/permission' },
-                    { slug: 'role-permission', title: 'Role Permissions', href: '/panel/artifact/authorization/role-permission' },
-                    { slug: 'actor-role', title: 'Actor Roles', href: '/panel/artifact/authorization/actor-role' },
-                    { slug: 'actor-permission', title: 'Actor Permissions', href: '/panel/artifact/authorization/actor-permission' },
+                    {
+                        slug: 'role',
+                        title: 'Roles',
+                        href: '/panel/artifact/authorization/role',
+                    },
+                    {
+                        slug: 'permission',
+                        title: 'Permissions',
+                        href: '/panel/artifact/authorization/permission',
+                    },
+                    {
+                        slug: 'role-permission',
+                        title: 'Role Permissions',
+                        href: '/panel/artifact/authorization/role-permission',
+                    },
+                    {
+                        slug: 'actor-role',
+                        title: 'Actor Roles',
+                        href: '/panel/artifact/authorization/actor-role',
+                    },
+                    {
+                        slug: 'actor-permission',
+                        title: 'Actor Permissions',
+                        href: '/panel/artifact/authorization/actor-permission',
+                    },
                 ],
             },
             {
@@ -163,7 +259,11 @@ const ARTIFACT_GROUPS: GroupDefinition[] = [
                 href: '/panel/artifact/users',
                 icon: Users,
                 entities: [
-                    { slug: 'user', title: 'Users', href: '/panel/artifact/users/user' },
+                    {
+                        slug: 'user',
+                        title: 'Users',
+                        href: '/panel/artifact/users/user',
+                    },
                 ],
             },
         ],
@@ -180,11 +280,31 @@ const ARTIFACT_GROUPS: GroupDefinition[] = [
                 href: '/panel/artifact/company',
                 icon: Building2,
                 entities: [
-                    { slug: 'branch', title: 'Branches', href: '/panel/artifact/company/branch' },
-                    { slug: 'department', title: 'Departments', href: '/panel/artifact/company/department' },
-                    { slug: 'sector', title: 'Sectors', href: '/panel/artifact/company/sector' },
-                    { slug: 'metric', title: 'Metrics', href: '/panel/artifact/company/metric' },
-                    { slug: 'statistic', title: 'Statistics', href: '/panel/artifact/company/statistic' },
+                    {
+                        slug: 'branch',
+                        title: 'Branches',
+                        href: '/panel/artifact/company/branch',
+                    },
+                    {
+                        slug: 'department',
+                        title: 'Departments',
+                        href: '/panel/artifact/company/department',
+                    },
+                    {
+                        slug: 'sector',
+                        title: 'Sectors',
+                        href: '/panel/artifact/company/sector',
+                    },
+                    {
+                        slug: 'metric',
+                        title: 'Metrics',
+                        href: '/panel/artifact/company/metric',
+                    },
+                    {
+                        slug: 'statistic',
+                        title: 'Statistics',
+                        href: '/panel/artifact/company/statistic',
+                    },
                 ],
             },
             {
@@ -193,9 +313,21 @@ const ARTIFACT_GROUPS: GroupDefinition[] = [
                 href: '/panel/artifact/attributes',
                 icon: Boxes,
                 entities: [
-                    { slug: 'attribute', title: 'Attributes', href: '/panel/artifact/attributes/attribute' },
-                    { slug: 'property', title: 'Properties', href: '/panel/artifact/attributes/property' },
-                    { slug: 'value', title: 'Values', href: '/panel/artifact/attributes/value' },
+                    {
+                        slug: 'attribute',
+                        title: 'Attributes',
+                        href: '/panel/artifact/attributes/attribute',
+                    },
+                    {
+                        slug: 'property',
+                        title: 'Properties',
+                        href: '/panel/artifact/attributes/property',
+                    },
+                    {
+                        slug: 'value',
+                        title: 'Values',
+                        href: '/panel/artifact/attributes/value',
+                    },
                 ],
             },
             {
@@ -204,11 +336,31 @@ const ARTIFACT_GROUPS: GroupDefinition[] = [
                 href: '/panel/artifact/files',
                 icon: FolderKanban,
                 entities: [
-                    { slug: 'folder', title: 'Folders', href: '/panel/artifact/files/folder' },
-                    { slug: 'extension', title: 'Extensions', href: '/panel/artifact/files/extension' },
-                    { slug: 'usage', title: 'Usages', href: '/panel/artifact/files/usage' },
-                    { slug: 'file', title: 'Files', href: '/panel/artifact/files/file' },
-                    { slug: 'attachment', title: 'Attachments', href: '/panel/artifact/files/attachment' },
+                    {
+                        slug: 'folder',
+                        title: 'Folders',
+                        href: '/panel/artifact/files/folder',
+                    },
+                    {
+                        slug: 'extension',
+                        title: 'Extensions',
+                        href: '/panel/artifact/files/extension',
+                    },
+                    {
+                        slug: 'usage',
+                        title: 'Usages',
+                        href: '/panel/artifact/files/usage',
+                    },
+                    {
+                        slug: 'file',
+                        title: 'Files',
+                        href: '/panel/artifact/files/file',
+                    },
+                    {
+                        slug: 'attachment',
+                        title: 'Attachments',
+                        href: '/panel/artifact/files/attachment',
+                    },
                 ],
             },
             {
@@ -217,7 +369,11 @@ const ARTIFACT_GROUPS: GroupDefinition[] = [
                 href: '/panel/artifact/contacts',
                 icon: Users,
                 entities: [
-                    { slug: 'contact', title: 'Contacts', href: '/panel/artifact/contacts/contact' },
+                    {
+                        slug: 'contact',
+                        title: 'Contacts',
+                        href: '/panel/artifact/contacts/contact',
+                    },
                 ],
             },
         ],
@@ -234,7 +390,11 @@ const ARTIFACT_GROUPS: GroupDefinition[] = [
                 href: '/panel/artifact/stores',
                 icon: Briefcase,
                 entities: [
-                    { slug: 'store', title: 'Stores', href: '/panel/artifact/stores/store' },
+                    {
+                        slug: 'store',
+                        title: 'Stores',
+                        href: '/panel/artifact/stores/store',
+                    },
                 ],
             },
             {
@@ -243,7 +403,11 @@ const ARTIFACT_GROUPS: GroupDefinition[] = [
                 href: '/panel/artifact/hr',
                 icon: Users,
                 entities: [
-                    { slug: 'employee', title: 'Employees', href: '/panel/artifact/hr/employee' },
+                    {
+                        slug: 'employee',
+                        title: 'Employees',
+                        href: '/panel/artifact/hr/employee',
+                    },
                 ],
             },
             {
@@ -252,25 +416,52 @@ const ARTIFACT_GROUPS: GroupDefinition[] = [
                 href: '/panel/artifact/crm',
                 icon: Briefcase,
                 entities: [
-                    { slug: 'pipeline', title: 'Pipelines', href: '/panel/artifact/crm/pipeline' },
-                    { slug: 'stage', title: 'Stages', href: '/panel/artifact/crm/stage' },
-                    { slug: 'lead', title: 'Leads', href: '/panel/artifact/crm/lead' },
-                    { slug: 'deal', title: 'Deals', href: '/panel/artifact/crm/deal' },
-                    { slug: 'activity', title: 'Activities', href: '/panel/artifact/crm/activity' },
+                    {
+                        slug: 'pipeline',
+                        title: 'Pipelines',
+                        href: '/panel/artifact/crm/pipeline',
+                    },
+                    {
+                        slug: 'stage',
+                        title: 'Stages',
+                        href: '/panel/artifact/crm/stage',
+                    },
+                    {
+                        slug: 'lead',
+                        title: 'Leads',
+                        href: '/panel/artifact/crm/lead',
+                    },
+                    {
+                        slug: 'deal',
+                        title: 'Deals',
+                        href: '/panel/artifact/crm/deal',
+                    },
+                    {
+                        slug: 'activity',
+                        title: 'Activities',
+                        href: '/panel/artifact/crm/activity',
+                    },
                 ],
             },
         ],
     },
 ];
 
-function urlMatches(currentUrl: string, targetHref: string, exact = false): boolean {
+function urlMatches(
+    currentUrl: string,
+    targetHref: string,
+    exact = false,
+): boolean {
     const cleanCurrent = currentUrl.split('?')[0].replace(/\/$/, '') || '/';
     const cleanTarget = targetHref.split('?')[0].replace(/\/$/, '') || '/';
     if (exact) {
         return cleanCurrent === cleanTarget;
     }
 
-    return cleanCurrent === cleanTarget || cleanCurrent.startsWith(`${cleanTarget}/`);
+    return (
+        cleanCurrent === cleanTarget ||
+        cleanCurrent.startsWith(`${cleanTarget}/`)
+    );
 }
 
 interface NavDrilldownProps {
@@ -284,10 +475,26 @@ interface NavDrilldownProps {
  * - Sticky trail header with active green glow dot
  */
 export function NavDrilldown({ pinned = [] }: NavDrilldownProps) {
-    const { url } = usePage();
+    const { url, props } = usePage<{ availableArtifacts?: string[] }>();
     const { dir, isRtl, t } = useLocale();
     const [manual, setManual] = useState<ManualDrill | null>(null);
     const prevDepthRef = useRef<number>(0);
+
+    // Restrict sidebar groups and items to artifacts that are actually enabled and have registered routes.
+    const visibleGroups = useMemo(() => {
+        const available = Array.isArray(props.availableArtifacts)
+            ? new Set(props.availableArtifacts)
+            : null;
+
+        if (!available) {
+            return ARTIFACT_GROUPS;
+        }
+
+        return ARTIFACT_GROUPS.map((group) => ({
+            ...group,
+            items: group.items.filter((item) => available.has(item.slug)),
+        })).filter((group) => group.items.length > 0);
+    }, [props.availableArtifacts]);
 
     // Reset manual override whenever Inertia navigates to a new route
     useEffect(() => {
@@ -301,7 +508,7 @@ export function NavDrilldown({ pinned = [] }: NavDrilldownProps) {
 
         if (manual?.level === 'group') {
             const group =
-                ARTIFACT_GROUPS.find((g) => g.key === manual.groupKey) ?? null;
+                visibleGroups.find((g) => g.key === manual.groupKey) ?? null;
             return group
                 ? { level: 'group' as const, group, artifact: null }
                 : { level: 'root' as const, group: null, artifact: null };
@@ -309,7 +516,7 @@ export function NavDrilldown({ pinned = [] }: NavDrilldownProps) {
 
         if (manual?.level === 'artifact') {
             const group =
-                ARTIFACT_GROUPS.find((g) => g.key === manual.groupKey) ?? null;
+                visibleGroups.find((g) => g.key === manual.groupKey) ?? null;
             const artifact =
                 group?.items.find((a) => a.slug === manual.slug) ?? null;
             return group && artifact
@@ -318,7 +525,7 @@ export function NavDrilldown({ pinned = [] }: NavDrilldownProps) {
         }
 
         // Auto-detect active artifact from current URL
-        for (const group of ARTIFACT_GROUPS) {
+        for (const group of visibleGroups) {
             for (const artifact of group.items) {
                 if (
                     urlMatches(url, artifact.href) ||
@@ -330,11 +537,13 @@ export function NavDrilldown({ pinned = [] }: NavDrilldownProps) {
         }
 
         return { level: 'root' as const, group: null, artifact: null };
-    }, [manual, url]);
+    }, [manual, url, visibleGroups]);
 
     const depth = view.level === 'root' ? 0 : view.level === 'group' ? 1 : 2;
     const motionClass =
-        depth >= prevDepthRef.current ? 'drill-pane-forward' : 'drill-pane-back';
+        depth >= prevDepthRef.current
+            ? 'drill-pane-forward'
+            : 'drill-pane-back';
 
     useEffect(() => {
         prevDepthRef.current = depth;
@@ -369,7 +578,10 @@ export function NavDrilldown({ pinned = [] }: NavDrilldownProps) {
         const val = t(key);
         return val !== key && val !== '' ? val : a.title;
     };
-    const entityTitle = (artifactSlug: string, e: { slug: string; title: string }) => {
+    const entityTitle = (
+        artifactSlug: string,
+        e: { slug: string; title: string },
+    ) => {
         const key = `${artifactSlug}::${e.slug}.plural_definite`;
         const val = t(key);
         return val !== key && val !== '' ? val : e.title;
@@ -383,7 +595,7 @@ export function NavDrilldown({ pinned = [] }: NavDrilldownProps) {
             {/* Sticky drill-down trail header */}
             {view.level !== 'root' && view.group && (
                 <>
-                    <SidebarGroup className="sticky top-0 z-10 bg-sidebar px-2 py-0">
+                    <SidebarGroup className="bg-sidebar sticky top-0 z-10 px-2 py-0">
                         <SidebarMenu>
                             <SidebarMenuItem>
                                 <SidebarMenuButton
@@ -463,7 +675,9 @@ export function NavDrilldown({ pinned = [] }: NavDrilldownProps) {
                                             );
                                             const Icon = item.icon;
                                             return (
-                                                <SidebarMenuItem key={item.href}>
+                                                <SidebarMenuItem
+                                                    key={item.href}
+                                                >
                                                     <SidebarMenuButton
                                                         asChild
                                                         isActive={active}
@@ -494,7 +708,7 @@ export function NavDrilldown({ pinned = [] }: NavDrilldownProps) {
                                     {groupsLabel}
                                 </SidebarGroupLabel>
                                 <SidebarMenu>
-                                    {ARTIFACT_GROUPS.map((group) => {
+                                    {visibleGroups.map((group) => {
                                         const containsActive = group.items.some(
                                             (a) =>
                                                 urlMatches(url, a.href) ||
@@ -551,11 +765,14 @@ export function NavDrilldown({ pinned = [] }: NavDrilldownProps) {
                                             <SidebarMenuButton
                                                 type="button"
                                                 isActive={active}
-                                                tooltip={artifactTitle(artifact)}
+                                                tooltip={artifactTitle(
+                                                    artifact,
+                                                )}
                                                 onClick={() =>
                                                     setManual({
                                                         level: 'artifact',
-                                                        groupKey: view.group!.key,
+                                                        groupKey:
+                                                            view.group!.key,
                                                         slug: artifact.slug,
                                                     })
                                                 }
@@ -618,36 +835,49 @@ export function NavDrilldown({ pinned = [] }: NavDrilldownProps) {
                                         {entitiesLabel}
                                     </SidebarGroupLabel>
                                     <SidebarMenu>
-                                        {view.artifact.entities.map((entity) => {
-                                            const active = urlMatches(
-                                                url,
-                                                entity.href,
-                                            );
-                                            return (
-                                                <SidebarMenuItem
-                                                    key={entity.href}
-                                                >
-                                                    <SidebarMenuButton
-                                                        asChild
-                                                        isActive={active}
-                                                        tooltip={entityTitle(view.artifact!.slug, entity)}
+                                        {view.artifact.entities.map(
+                                            (entity) => {
+                                                const active = urlMatches(
+                                                    url,
+                                                    entity.href,
+                                                );
+                                                return (
+                                                    <SidebarMenuItem
+                                                        key={entity.href}
                                                     >
-                                                        <Link
-                                                            href={entity.href}
-                                                            className="flex w-full items-center"
-                                                        >
-                                                            <Boxes />
-                                                            <span className="flex-1 truncate text-start group-data-[collapsible=icon]:hidden">
-                                                                {entityTitle(view.artifact!.slug, entity)}
-                                                            </span>
-                                                            {active && (
-                                                                <span className="sidebar-active-dot group-data-[collapsible=icon]:hidden" />
+                                                        <SidebarMenuButton
+                                                            asChild
+                                                            isActive={active}
+                                                            tooltip={entityTitle(
+                                                                view.artifact!
+                                                                    .slug,
+                                                                entity,
                                                             )}
-                                                        </Link>
-                                                    </SidebarMenuButton>
-                                                </SidebarMenuItem>
-                                            );
-                                        })}
+                                                        >
+                                                            <Link
+                                                                href={
+                                                                    entity.href
+                                                                }
+                                                                className="flex w-full items-center"
+                                                            >
+                                                                <Boxes />
+                                                                <span className="flex-1 truncate text-start group-data-[collapsible=icon]:hidden">
+                                                                    {entityTitle(
+                                                                        view
+                                                                            .artifact!
+                                                                            .slug,
+                                                                        entity,
+                                                                    )}
+                                                                </span>
+                                                                {active && (
+                                                                    <span className="sidebar-active-dot group-data-[collapsible=icon]:hidden" />
+                                                                )}
+                                                            </Link>
+                                                        </SidebarMenuButton>
+                                                    </SidebarMenuItem>
+                                                );
+                                            },
+                                        )}
                                     </SidebarMenu>
                                 </SidebarGroup>
                             )}

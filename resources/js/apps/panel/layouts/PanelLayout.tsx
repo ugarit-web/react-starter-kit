@@ -24,6 +24,7 @@ import {
 import { useLocale } from '@/hooks/use-locale';
 import { useNotifierListener } from '@/listeners/useNotifierListener';
 import { cn } from '@/lib/utils';
+import { dashboard } from '@/routes';
 import type { BreadcrumbItem } from '@/types';
 
 interface PanelLayoutProps {
@@ -48,7 +49,7 @@ export default function PanelLayout({
     const coreItems = [
         {
             title: t('pages.dashboard'),
-            href: '/panel',
+            href: dashboard().url,
             icon: LayoutGrid,
             ignoreNested: true,
         },
@@ -74,7 +75,7 @@ export default function PanelLayout({
                         <SidebarMenu>
                             <SidebarMenuItem>
                                 <SidebarMenuButton size="lg" asChild>
-                                    <Link href="/panel">
+                                    <Link href={dashboard()}>
                                         <AppLogo />
                                     </Link>
                                 </SidebarMenuButton>
@@ -86,7 +87,7 @@ export default function PanelLayout({
                         <NavDrilldown pinned={coreItems} />
                     </SidebarContent>
 
-                    <SidebarFooter className="overflow-x-hidden border-t border-sidebar-border/40">
+                    <SidebarFooter className="border-sidebar-border/40 overflow-x-hidden border-t">
                         <SidebarMenu>
                             <SidebarMenuItem>
                                 <SidebarMenuButton
@@ -112,17 +113,17 @@ export default function PanelLayout({
 
                 <SidebarInset className="flex h-svh max-h-svh min-h-0 w-full flex-col overflow-hidden md:h-[calc(100svh-1rem)] md:max-h-[calc(100svh-1rem)]">
                     {/* Sticky Header matching Vue AppSidebarHeader.vue */}
-                    <div className="sticky top-0 z-20 shrink-0 bg-background/95 backdrop-blur-sm">
+                    <div className="bg-background/95 sticky top-0 z-20 shrink-0 backdrop-blur-sm">
                         <header
                             className={cn(
-                                'flex h-16 items-center justify-between gap-4 px-6 text-foreground transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12 md:px-4',
+                                'text-foreground flex h-16 items-center justify-between gap-4 px-6 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12 md:px-4',
                                 breadcrumbs.length > 0
                                     ? 'border-b-0'
-                                    : 'border-b border-border/40',
+                                    : 'border-border/40 border-b',
                             )}
                         >
                             <div className="flex min-w-0 items-center gap-3">
-                                <SidebarTrigger className="-ms-1 text-foreground hover:bg-muted" />
+                                <SidebarTrigger className="text-foreground hover:bg-muted -ms-1" />
                                 <GlobalSystemSearch />
                             </div>
                             <div className="flex items-center gap-2 md:gap-3">
@@ -133,7 +134,7 @@ export default function PanelLayout({
                         </header>
 
                         {breadcrumbs.length > 0 && (
-                            <div className="flex h-10 items-center border-y border-border/40 px-6 md:px-4">
+                            <div className="border-border/40 flex h-10 items-center border-y px-6 md:px-4">
                                 <Breadcrumbs breadcrumbs={breadcrumbs} />
                             </div>
                         )}
