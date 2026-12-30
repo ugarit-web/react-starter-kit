@@ -1,16 +1,28 @@
 import { Link, usePage } from '@inertiajs/react';
 import {
+    Blocks,
     Boxes,
     Briefcase,
     Building2,
     ChevronLeft,
     ChevronRight,
+    Cog,
+    Database,
     FolderKanban,
+    Folders,
     Globe,
+    IdCard,
     KeyRound,
-    Layers,
+    Landmark,
+    LandPlot,
+    Languages,
     LayoutDashboard,
+    MapPin,
+    Shield,
     ShieldCheck,
+    SlidersHorizontal,
+    Store,
+    Tags,
     Users,
     type LucideIcon,
 } from 'lucide-react';
@@ -33,18 +45,31 @@ export interface DrillNavItem {
     ignoreNested?: boolean;
 }
 
+interface EntityDefinition {
+    slug: string;
+    title: string;
+    href: string;
+    icon?: LucideIcon;
+}
+
 interface ArtifactDefinition {
     slug: string;
     title: string;
     href: string;
     icon: LucideIcon;
-    entities: Array<{ slug: string; title: string; href: string }>;
+    entities: EntityDefinition[];
 }
 
 interface GroupDefinition {
-    key: 'core' | 'iam' | 'business' | 'domain';
-    labelAr: string;
-    labelEn: string;
+    key:
+        | 'access_security'
+        | 'master_data'
+        | 'operations'
+        | 'catalog_assets'
+        | 'globalization'
+        | 'system_settings';
+    labelKey: string;
+    fallbackLabel: string;
     icon: LucideIcon;
     items: ArtifactDefinition[];
 }
@@ -55,130 +80,18 @@ type ManualDrill =
     | { level: 'artifact'; groupKey: GroupDefinition['key']; slug: string };
 
 const ARTIFACT_GROUPS: GroupDefinition[] = [
+    // 1. Access & Security
     {
-        key: 'core',
-        labelAr: 'الأساسيات والنظام',
-        labelEn: 'Core & System',
-        icon: Layers,
-        items: [
-            {
-                slug: 'i18n',
-                title: 'I18n',
-                href: '/panel/artifact/i18n',
-                icon: Globe,
-                entities: [
-                    {
-                        slug: 'language',
-                        title: 'Languages',
-                        href: '/panel/artifact/i18n/language',
-                    },
-                ],
-            },
-            {
-                slug: 'l10n',
-                title: 'L10n',
-                href: '/panel/artifact/l10n',
-                icon: Globe,
-                entities: [
-                    {
-                        slug: 'locale',
-                        title: 'Locales',
-                        href: '/panel/artifact/l10n/locale',
-                    },
-                ],
-            },
-            {
-                slug: 'geography',
-                title: 'Geography',
-                href: '/panel/artifact/geography',
-                icon: Globe,
-                entities: [
-                    {
-                        slug: 'country',
-                        title: 'Countries',
-                        href: '/panel/artifact/geography/country',
-                    },
-                    {
-                        slug: 'governorate',
-                        title: 'Governorates',
-                        href: '/panel/artifact/geography/governorate',
-                    },
-                    {
-                        slug: 'city',
-                        title: 'Cities',
-                        href: '/panel/artifact/geography/city',
-                    },
-                    {
-                        slug: 'district',
-                        title: 'Districts',
-                        href: '/panel/artifact/geography/district',
-                    },
-                    {
-                        slug: 'location',
-                        title: 'Locations',
-                        href: '/panel/artifact/geography/location',
-                    },
-                ],
-            },
-            {
-                slug: 'taxonomy',
-                title: 'Taxonomy',
-                href: '/panel/artifact/taxonomy',
-                icon: FolderKanban,
-                entities: [
-                    {
-                        slug: 'group',
-                        title: 'Groups',
-                        href: '/panel/artifact/taxonomy/group',
-                    },
-                    {
-                        slug: 'type',
-                        title: 'Types',
-                        href: '/panel/artifact/taxonomy/type',
-                    },
-                    {
-                        slug: 'behavior',
-                        title: 'Behaviors',
-                        href: '/panel/artifact/taxonomy/behavior',
-                    },
-                    {
-                        slug: 'classification',
-                        title: 'Classifications',
-                        href: '/panel/artifact/taxonomy/classification',
-                    },
-                ],
-            },
-            {
-                slug: 'registry',
-                title: 'Registry',
-                href: '/panel/artifact/registry',
-                icon: Boxes,
-                entities: [
-                    {
-                        slug: 'artifact',
-                        title: 'Artifacts',
-                        href: '/panel/artifact/registry/artifact',
-                    },
-                    {
-                        slug: 'model',
-                        title: 'Models',
-                        href: '/panel/artifact/registry/model',
-                    },
-                ],
-            },
-        ],
-    },
-    {
-        key: 'iam',
-        labelAr: 'الهوية والصلاحيات',
-        labelEn: 'Identity & Access',
+        key: 'access_security',
+        labelKey: 'navigation.groups.access_security',
+        fallbackLabel: 'Access & Security',
         icon: ShieldCheck,
         items: [
             {
                 slug: 'identity',
                 title: 'Identity',
                 href: '/panel/artifact/identity',
-                icon: Users,
+                icon: IdCard,
                 entities: [
                     {
                         slug: 'actor',
@@ -224,7 +137,7 @@ const ARTIFACT_GROUPS: GroupDefinition[] = [
                 slug: 'authorization',
                 title: 'Authorization',
                 href: '/panel/artifact/authorization',
-                icon: ShieldCheck,
+                icon: Shield,
                 entities: [
                     {
                         slug: 'role',
@@ -263,16 +176,18 @@ const ARTIFACT_GROUPS: GroupDefinition[] = [
                         slug: 'user',
                         title: 'Users',
                         href: '/panel/artifact/users/user',
+                        icon: Users,
                     },
                 ],
             },
         ],
     },
+    // 2. Master Data
     {
-        key: 'business',
-        labelAr: 'الأعمال والهيكلة',
-        labelEn: 'Business & Structure',
-        icon: Building2,
+        key: 'master_data',
+        labelKey: 'navigation.groups.master_data',
+        fallbackLabel: 'Master Data',
+        icon: Database,
         items: [
             {
                 slug: 'company',
@@ -308,10 +223,38 @@ const ARTIFACT_GROUPS: GroupDefinition[] = [
                 ],
             },
             {
+                slug: 'taxonomy',
+                title: 'Taxonomy',
+                href: '/panel/artifact/taxonomy',
+                icon: Tags,
+                entities: [
+                    {
+                        slug: 'group',
+                        title: 'Groups',
+                        href: '/panel/artifact/taxonomy/group',
+                    },
+                    {
+                        slug: 'type',
+                        title: 'Types',
+                        href: '/panel/artifact/taxonomy/type',
+                    },
+                    {
+                        slug: 'behavior',
+                        title: 'Behaviors',
+                        href: '/panel/artifact/taxonomy/behavior',
+                    },
+                    {
+                        slug: 'classification',
+                        title: 'Classifications',
+                        href: '/panel/artifact/taxonomy/classification',
+                    },
+                ],
+            },
+            {
                 slug: 'attributes',
                 title: 'Attributes',
                 href: '/panel/artifact/attributes',
-                icon: Boxes,
+                icon: SlidersHorizontal,
                 entities: [
                     {
                         slug: 'attribute',
@@ -330,6 +273,84 @@ const ARTIFACT_GROUPS: GroupDefinition[] = [
                     },
                 ],
             },
+            {
+                slug: 'crm',
+                title: 'CRM',
+                href: '/panel/artifact/crm',
+                icon: Blocks,
+                entities: [
+                    {
+                        slug: 'pipeline',
+                        title: 'Pipelines',
+                        href: '/panel/artifact/crm/pipeline',
+                    },
+                    {
+                        slug: 'stage',
+                        title: 'Stages',
+                        href: '/panel/artifact/crm/stage',
+                    },
+                    {
+                        slug: 'lead',
+                        title: 'Leads',
+                        href: '/panel/artifact/crm/lead',
+                    },
+                    {
+                        slug: 'deal',
+                        title: 'Deals',
+                        href: '/panel/artifact/crm/deal',
+                    },
+                    {
+                        slug: 'activity',
+                        title: 'Activities',
+                        href: '/panel/artifact/crm/activity',
+                    },
+                ],
+            },
+        ],
+    },
+    // 3. Operations
+    {
+        key: 'operations',
+        labelKey: 'navigation.groups.operations',
+        fallbackLabel: 'Operations',
+        icon: Store,
+        items: [
+            {
+                slug: 'stores',
+                title: 'Stores',
+                href: '/panel/artifact/stores',
+                icon: Store,
+                entities: [
+                    {
+                        slug: 'store',
+                        title: 'Stores',
+                        href: '/panel/artifact/stores/store',
+                    },
+                ],
+            },
+            {
+                slug: 'hr',
+                title: 'HR',
+                href: '/panel/artifact/hr',
+                icon: Briefcase,
+                entities: [
+                    {
+                        slug: 'employee',
+                        title: 'Employees',
+                        href: '/panel/artifact/hr/employee',
+                        icon: Users,
+                    },
+                ],
+            },
+        ],
+    },
+    // 4. Catalog & Assets
+    {
+        key: 'catalog_assets',
+        labelKey: 'navigation.groups.catalog_assets',
+        fallbackLabel: 'Catalog & Assets',
+        icon: Folders,
+        items: [
             {
                 slug: 'files',
                 title: 'Files',
@@ -363,83 +384,105 @@ const ARTIFACT_GROUPS: GroupDefinition[] = [
                     },
                 ],
             },
+        ],
+    },
+    // 5. Globalization
+    {
+        key: 'globalization',
+        labelKey: 'navigation.groups.globalization',
+        fallbackLabel: 'Globalization',
+        icon: Globe,
+        items: [
             {
-                slug: 'contacts',
-                title: 'Contacts',
-                href: '/panel/artifact/contacts',
-                icon: Users,
+                slug: 'geography',
+                title: 'Geography',
+                href: '/panel/artifact/geography',
+                icon: MapPin,
                 entities: [
                     {
-                        slug: 'contact',
-                        title: 'Contacts',
-                        href: '/panel/artifact/contacts/contact',
+                        slug: 'country',
+                        title: 'Countries',
+                        href: '/panel/artifact/geography/country',
+                        icon: Globe,
+                    },
+                    {
+                        slug: 'governorate',
+                        title: 'Governorates',
+                        href: '/panel/artifact/geography/governorate',
+                        icon: Landmark,
+                    },
+                    {
+                        slug: 'city',
+                        title: 'Cities',
+                        href: '/panel/artifact/geography/city',
+                        icon: Building2,
+                    },
+                    {
+                        slug: 'district',
+                        title: 'Districts',
+                        href: '/panel/artifact/geography/district',
+                        icon: LandPlot,
+                    },
+                    {
+                        slug: 'location',
+                        title: 'Locations',
+                        href: '/panel/artifact/geography/location',
+                        icon: MapPin,
+                    },
+                ],
+            },
+            {
+                slug: 'i18n',
+                title: 'Internationalization',
+                href: '/panel/artifact/i18n',
+                icon: Languages,
+                entities: [
+                    {
+                        slug: 'language',
+                        title: 'Languages',
+                        href: '/panel/artifact/i18n/language',
+                        icon: Languages,
+                    },
+                ],
+            },
+            {
+                slug: 'l10n',
+                title: 'Localization',
+                href: '/panel/artifact/l10n',
+                icon: Globe,
+                entities: [
+                    {
+                        slug: 'locale',
+                        title: 'Locales',
+                        href: '/panel/artifact/l10n/locale',
+                        icon: Globe,
                     },
                 ],
             },
         ],
     },
+    // 6. System Settings
     {
-        key: 'domain',
-        labelAr: 'وحدات النطاق',
-        labelEn: 'Domain Modules',
-        icon: Briefcase,
+        key: 'system_settings',
+        labelKey: 'navigation.groups.system_settings',
+        fallbackLabel: 'System Settings',
+        icon: Cog,
         items: [
             {
-                slug: 'stores',
-                title: 'Stores',
-                href: '/panel/artifact/stores',
-                icon: Briefcase,
+                slug: 'registry',
+                title: 'Registry',
+                href: '/panel/artifact/registry',
+                icon: Database,
                 entities: [
                     {
-                        slug: 'store',
-                        title: 'Stores',
-                        href: '/panel/artifact/stores/store',
-                    },
-                ],
-            },
-            {
-                slug: 'hr',
-                title: 'HR',
-                href: '/panel/artifact/hr',
-                icon: Users,
-                entities: [
-                    {
-                        slug: 'employee',
-                        title: 'Employees',
-                        href: '/panel/artifact/hr/employee',
-                    },
-                ],
-            },
-            {
-                slug: 'crm',
-                title: 'CRM',
-                href: '/panel/artifact/crm',
-                icon: Briefcase,
-                entities: [
-                    {
-                        slug: 'pipeline',
-                        title: 'Pipelines',
-                        href: '/panel/artifact/crm/pipeline',
+                        slug: 'artifact',
+                        title: 'Artifacts',
+                        href: '/panel/artifact/registry/artifact',
                     },
                     {
-                        slug: 'stage',
-                        title: 'Stages',
-                        href: '/panel/artifact/crm/stage',
-                    },
-                    {
-                        slug: 'lead',
-                        title: 'Leads',
-                        href: '/panel/artifact/crm/lead',
-                    },
-                    {
-                        slug: 'deal',
-                        title: 'Deals',
-                        href: '/panel/artifact/crm/deal',
-                    },
-                    {
-                        slug: 'activity',
-                        title: 'Activities',
-                        href: '/panel/artifact/crm/activity',
+                        slug: 'model',
+                        title: 'Models',
+                        href: '/panel/artifact/registry/model',
                     },
                 ],
             },
@@ -476,7 +519,7 @@ interface NavDrilldownProps {
  */
 export function NavDrilldown({ pinned = [] }: NavDrilldownProps) {
     const { url, props } = usePage<{ availableArtifacts?: string[] }>();
-    const { dir, isRtl, t } = useLocale();
+    const { dir, t } = useLocale();
     const [manual, setManual] = useState<ManualDrill | null>(null);
     const prevDepthRef = useRef<number>(0);
 
@@ -572,7 +615,10 @@ export function NavDrilldown({ pinned = [] }: NavDrilldownProps) {
     const backLabel = t('actions.back');
     const summaryLabel = t('pages.summary');
 
-    const groupLabel = (g: GroupDefinition) => (isRtl ? g.labelAr : g.labelEn);
+    const groupLabel = (g: GroupDefinition) => {
+        const val = t(g.labelKey);
+        return val && val !== g.labelKey ? val : g.fallbackLabel;
+    };
     const artifactTitle = (a: ArtifactDefinition) => {
         const key = `${a.slug}::artifact.name`;
         const val = t(key);
@@ -841,6 +887,8 @@ export function NavDrilldown({ pinned = [] }: NavDrilldownProps) {
                                                     url,
                                                     entity.href,
                                                 );
+                                                const EntityIcon =
+                                                    entity.icon ?? Boxes;
                                                 return (
                                                     <SidebarMenuItem
                                                         key={entity.href}
@@ -860,7 +908,7 @@ export function NavDrilldown({ pinned = [] }: NavDrilldownProps) {
                                                                 }
                                                                 className="flex w-full items-center"
                                                             >
-                                                                <Boxes />
+                                                                <EntityIcon />
                                                                 <span className="flex-1 truncate text-start group-data-[collapsible=icon]:hidden">
                                                                     {entityTitle(
                                                                         view
