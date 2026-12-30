@@ -1,4 +1,5 @@
 import { Moon, Sun } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { useAppearance } from '@/hooks/use-appearance';
 import { useLocale } from '@/hooks/use-locale';
@@ -7,11 +8,19 @@ import { cn } from '@/lib/utils';
 /**
  * Exact React counterpart of Vue's `AppearanceToggle.vue`.
  * Single-click toggle with animated Sun/Moon rotation & scale transition.
+ * Defers resolved theme state until after mount so initial client render matches SSR HTML.
  */
 export function AppearanceToggle() {
     const { appearance, resolvedAppearance, updateAppearance } = useAppearance();
     const { t } = useLocale();
-    const isDark = resolvedAppearance === 'dark' || appearance === 'dark';
+    const [mounted, setMounted] = useState(false);
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
+
+    const isDark =
+        mounted && (resolvedAppearance === 'dark' || appearance === 'dark');
 
     const toggleAppearance = () => {
         updateAppearance(isDark ? 'light' : 'dark');
