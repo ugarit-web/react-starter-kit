@@ -103,7 +103,7 @@ export default function Welcome() {
 
                         {/* Quick Terminal Copy Pill */}
                         <div className="flex h-10 w-full sm:w-auto items-center justify-between gap-3 rounded-sm border border-[#19140025] bg-[#FDFDFC] px-4 font-mono text-xs text-[#1b1b18] dark:border-[#3E3E3A] dark:bg-[#0a0a0a] dark:text-[#EDEDEC]">
-                            <span>{{ cliCommand }}</span>
+                            <span>{cliCommand}</span>
                             <button
                                 onClick={copyToClipboard}
                                 className="text-[#706f6c] hover:text-black dark:hover:text-white transition text-xs font-sans font-medium"
