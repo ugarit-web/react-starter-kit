@@ -17,19 +17,18 @@ const appName = import.meta.env.VITE_APP_NAME || 'Ugarit';
 type PageModule = { default: ComponentType<unknown> };
 
 /**
- * Discover pages across multi-surface apps (`apps/{web,auth,panel}`)
- * and decoupled frontend artifacts (`artifacts/{slug}/pages`).
+ * Discover pages across multi-surface apps (`apps/{web,auth,panel}`).
+ * Frontend artifacts (`artifacts/{slug}/`) contain reusable partials only and are rendered by panel pages.
  */
 const appPages = import.meta.glob<PageModule>([
     './apps/*/pages/**/*.tsx',
-    './artifacts/*/pages/**/*.tsx',
 ]);
 
 /**
  * Resolve an Inertia component name into its target surface, page path, and candidate files.
  * Supports:
  * - `"web/Welcome"` -> `./apps/web/pages/Welcome.tsx`
- * - `"i18n::locale/Index"` -> `./apps/panel/pages/i18n/locale/Index.tsx` or `./artifacts/i18n/pages/locale/Index.tsx`
+ * - `"i18n::locale/Index"` -> `./apps/panel/pages/i18n/locale/Index.tsx`
  *
  * @param name The Inertia page identifier.
  * @returns Location metadata and ordered file candidates.
@@ -45,10 +44,7 @@ function pageLocation(name: string): {
         return {
             app: 'panel',
             page,
-            candidates: [
-                `./apps/panel/pages/${artifact}/${page}.tsx`,
-                `./artifacts/${artifact}/pages/${page}.tsx`,
-            ],
+            candidates: [`./apps/panel/pages/${artifact}/${page}.tsx`],
         };
     }
 
