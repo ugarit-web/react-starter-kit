@@ -139,7 +139,10 @@ export function EntityUpdateDialog({
                         >
                             {t('actions.cancel')}
                         </Button>
-                        <Button type="submit" disabled={form.processing}>
+                        <Button
+                            type="submit"
+                            disabled={form.processing || !form.isDirty}
+                        >
                             {form.processing && (
                                 <Loader2 className="me-1.5 size-4 animate-spin" />
                             )}

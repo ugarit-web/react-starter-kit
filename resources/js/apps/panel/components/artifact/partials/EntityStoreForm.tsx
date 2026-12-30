@@ -347,9 +347,7 @@ export function EntityStoreForm({
                 <div key={id} className={`${colSpan} grid gap-2 text-start`}>
                     <Label htmlFor={id}>
                         {labelText}
-                        {field.required && (
-                            <span className="ms-1 text-destructive">*</span>
-                        )}
+                        {field.required && <span className="ms-1">*</span>}
                     </Label>
                     <Textarea
                         id={id}
@@ -378,9 +376,7 @@ export function EntityStoreForm({
             <div key={id} className={`${colSpan} grid gap-2 text-start`}>
                 <Label htmlFor={id}>
                     {labelText}
-                    {field.required && (
-                        <span className="ms-1 text-destructive">*</span>
-                    )}
+                    {field.required && <span className="ms-1">*</span>}
                 </Label>
                 <Input
                     id={id}
@@ -401,6 +397,31 @@ export function EntityStoreForm({
         string,
         Record<string, string | number | boolean>
     >;
+
+    const isFieldFilled = (
+        field: EntityFieldDefinition,
+        val: unknown,
+    ): boolean => {
+        if (!field.required || (field.kind ?? field.type) === 'boolean') {
+            return true;
+        }
+        return String(val ?? '').trim() !== '';
+    };
+
+    const allRequiredPlainFilled = fields.every((field) =>
+        isFieldFilled(field, form.data[field.name]),
+    );
+    const allRequiredTranslationsFilled =
+        !hasTranslations ||
+        activeLocales.every((code) =>
+            translatableFields.every((field) =>
+                isFieldFilled(field, translationsMap[code]?.[field.name]),
+            ),
+        );
+    const canSubmit =
+        form.isDirty &&
+        allRequiredPlainFilled &&
+        allRequiredTranslationsFilled;
 
     return (
         <form onSubmit={handleSubmit} className="grid grid-cols-6 gap-4">
@@ -453,26 +474,7 @@ export function EntityStoreForm({
                                         </Button>
                                     )}
 
-                                    {isLast && availableLocales.length === 1 && (
-                                        <Button
-                                            type="button"
-                                            variant="outline"
-                                            size="sm"
-                                            onClick={() =>
-                                                addLocale(
-                                                    availableLocales[0].code,
-                                                )
-                                            }
-                                        >
-                                            <Plus className="me-1.5 size-4" />
-                                            {resolveLocaleName(
-                                                allLocales,
-                                                availableLocales[0].code,
-                                            )}
-                                        </Button>
-                                    )}
-
-                                    {isLast && availableLocales.length > 1 && (
+                                    {isLast && availableLocales.length > 0 && (
                                         <DropdownMenu>
                                             <DropdownMenuTrigger asChild>
                                                 <Button
@@ -532,7 +534,10 @@ export function EntityStoreForm({
             {/* Actions bar matching Vue Store.vue.stub */}
             <div className="col-span-6 flex items-center justify-between gap-2 pt-2">
                 <div className="flex items-center gap-2">
-                    <Button type="submit" disabled={form.processing}>
+                    <Button
+                        type="submit"
+                        disabled={form.processing || !canSubmit}
+                    >
                         {form.processing && (
                             <LoaderCircle className="me-1.5 size-4 animate-spin" />
                         )}
