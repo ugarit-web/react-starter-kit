@@ -11,9 +11,13 @@ use Ugarit\Artifacts\L10n\Http\Controllers\Locale\Features\LanguageFileControlle
 use Ugarit\Artifacts\L10n\Http\Controllers\Locale\Features\LocaleController as LocaleFeaturesController;
 use Ugarit\Artifacts\L10n\Http\Controllers\Settings\LocaleController as SettingsLocaleController;
 
+// Public locale switching endpoint so guests and authenticated users can change language without redirecting to login.
+Route::middleware(['web'])->group(function () {
+    Route::post('settings/locale', [SettingsLocaleController::class, 'set'])->name('setting.locale.set');
+});
+
 Route::middleware(['web', 'auth'])->group(function () {
     Route::get('settings/locale', [SettingsLocaleController::class, 'edit'])->name('setting.locale.edit');
-    Route::post('settings/locale', [SettingsLocaleController::class, 'set'])->name('setting.locale.set');
 });
 
 Route::middleware(['web', 'auth'])->prefix('panel/artifact/l10n')->group(function () {
