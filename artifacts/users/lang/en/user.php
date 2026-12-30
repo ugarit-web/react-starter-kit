@@ -12,7 +12,7 @@ return [
     'name' => 'User',
     'singular' => 'User',
     'plural' => 'Users',
-    'plural_definite' => 'The Users',
+    'plural_definite' => 'Users',
 
     /*
     |--------------------------------------------------------------------------

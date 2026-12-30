@@ -12,7 +12,7 @@ return [
     'name' => 'Country',
     'singular' => 'Country',
     'plural' => 'Countries',
-    'plural_definite' => 'The Countries',
+    'plural_definite' => 'Countries',
 
     /*
     |--------------------------------------------------------------------------

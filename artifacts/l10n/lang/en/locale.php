@@ -12,7 +12,7 @@ return [
     'name' => 'Locale',
     'singular' => 'Locale',
     'plural' => 'Locales',
-    'plural_definite' => 'The Locales',
+    'plural_definite' => 'Locales',
 
     /*
     |--------------------------------------------------------------------------

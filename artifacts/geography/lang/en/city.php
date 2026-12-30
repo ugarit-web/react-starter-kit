@@ -12,7 +12,7 @@ return [
     'name' => 'City',
     'singular' => 'City',
     'plural' => 'Cities',
-    'plural_definite' => 'The Cities',
+    'plural_definite' => 'Cities',
 
     /*
     |--------------------------------------------------------------------------

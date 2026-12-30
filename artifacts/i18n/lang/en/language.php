@@ -12,7 +12,7 @@ return [
     'name' => 'Language',
     'singular' => 'Language',
     'plural' => 'Languages',
-    'plural_definite' => 'The Languages',
+    'plural_definite' => 'Languages',
 
     /*
     |--------------------------------------------------------------------------

@@ -12,7 +12,7 @@ return [
     'name' => 'District',
     'singular' => 'District',
     'plural' => 'Districts',
-    'plural_definite' => 'The Districts',
+    'plural_definite' => 'Districts',
 
     /*
     |--------------------------------------------------------------------------

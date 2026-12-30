@@ -12,7 +12,7 @@ return [
     'name' => 'Governorate',
     'singular' => 'Governorate',
     'plural' => 'Governorates',
-    'plural_definite' => 'The Governorates',
+    'plural_definite' => 'Governorates',
 
     /*
     |--------------------------------------------------------------------------
