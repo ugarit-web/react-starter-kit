@@ -1,13 +1,26 @@
 import { Head } from '@inertiajs/react';
 import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
+import { useLayoutBreadcrumbs } from '@/hooks/use-layout-breadcrumbs';
+import { useLocale } from '@/hooks/use-locale';
+import { dashboard } from '@/routes';
 
 /**
  * Exact React counterpart of Vue's `apps/panel/pages/Dashboard.vue`.
  */
 export default function Dashboard() {
+    const { t } = useLocale();
+    const title = t('pages.dashboard');
+
+    useLayoutBreadcrumbs([
+        {
+            title,
+            href: dashboard().url,
+        },
+    ]);
+
     return (
         <>
-            <Head title="Dashboard" />
+            <Head title={title} />
 
             <div className="flex flex-col gap-4 overflow-x-auto">
                 <div className="grid auto-rows-min gap-4 md:grid-cols-3">
