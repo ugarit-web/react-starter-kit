@@ -156,9 +156,9 @@
        §10 SIDEBAR — navigation sidebar surface
        ══════════════════════════════════════════════ */
 
-    /* ── Sidebar fill ── outer shell / canvas surface (Mist #F5F5F5) for crisp contrast against white inset content */
-    --sidebar: #f5f5f5;
-    --sidebar-background: #f5f5f5;
+    /* ── Sidebar fill ── sidebar background surface (White #FFFFFF) */
+    --sidebar: #ffffff;
+    --sidebar-background: #ffffff;
 
     /* ── Sidebar text ── primary sidebar text (Ink #16211C) */
     --sidebar-foreground: #16211c;

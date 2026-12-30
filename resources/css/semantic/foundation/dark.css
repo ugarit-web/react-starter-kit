@@ -28,8 +28,8 @@
        §1  CANVAS — inverted page background / text
        ══════════════════════════════════════════════ */
 
-    /* ── Background ── elevated dark surface so dashboard content stands out from outer canvas */
-    --background: #16211c;
+    /* ── Background ── deep ink (near-black) as the page canvas */
+    --background: #111a15;
 
     /* ── Foreground ── mist text on dark canvas */
     --foreground: #f5f5f5;
@@ -38,8 +38,8 @@
        §2  SURFACE — dark card and floating surfaces
        ══════════════════════════════════════════════ */
 
-    /* ── Card ── slightly elevated ink card container */
-    --card: #1c2b24;
+    /* ── Card ── dark ink card container */
+    --card: #16211c;
 
     /* ── Card foreground ── mist text on dark cards */
     --card-foreground: #f5f5f5;
@@ -155,9 +155,9 @@
        §10 SIDEBAR — dark navigation sidebar
        ══════════════════════════════════════════════ */
 
-    /* ── Sidebar fill ── deep outer canvas surface contrasting with elevated content */
-    --sidebar: #0d1410;
-    --sidebar-background: #0d1410;
+    /* ── Sidebar fill ── dark sidebar surface */
+    --sidebar: #111a15;
+    --sidebar-background: #111a15;
 
     /* ── Sidebar text ── mist text in dark sidebar */
     --sidebar-foreground: #f5f5f5;
