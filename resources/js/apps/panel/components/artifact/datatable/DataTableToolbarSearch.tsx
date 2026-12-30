@@ -109,7 +109,7 @@ export function DataTableToolbarSearch<TData>({
             {searchableColumns.length > 0 && (
                 <Select value={scope} onValueChange={onScopeChange}>
                     <SelectTrigger
-                        className="dt-search-scope"
+                        className="dt-search-scope h-9 w-full shrink-0 phone:w-[11rem] tablet:w-[12rem]"
                         aria-label={t('table.search_scope')}
                     >
                         <SelectValue placeholder={t('table.search_all_columns')} />
@@ -134,7 +134,9 @@ export function DataTableToolbarSearch<TData>({
                     onChange={(event) => onQueryChange(event.target.value)}
                     placeholder={placeholder}
                     className={
-                        query ? 'dt-search-input-filled' : 'dt-search-input'
+                        query
+                            ? 'dt-search-input-filled h-9 ps-9 pe-[4.25rem]'
+                            : 'dt-search-input h-9 ps-9 pe-10'
                     }
                 />
 
@@ -144,7 +146,7 @@ export function DataTableToolbarSearch<TData>({
                             type="button"
                             variant="ghost"
                             size="icon"
-                            className="dt-search-clear"
+                            className="dt-search-clear size-7 text-muted-foreground hover:text-foreground"
                             aria-label={t('actions.reset')}
                             onClick={() => onQueryChange('')}
                         >
@@ -161,8 +163,8 @@ export function DataTableToolbarSearch<TData>({
                                     size="icon"
                                     className={
                                         caseSensitive
-                                            ? 'dt-search-case-active'
-                                            : 'dt-search-case'
+                                            ? 'dt-search-case-active size-7 bg-primary/15 text-primary hover:bg-primary/20'
+                                            : 'dt-search-case size-7 text-muted-foreground hover:text-foreground'
                                     }
                                     aria-label={caseTooltip}
                                     aria-pressed={caseSensitive}

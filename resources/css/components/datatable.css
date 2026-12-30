@@ -29,11 +29,11 @@
 
     /* ── Smart Search Bar ── */
     .dt-search-group {
-        @apply flex w-full min-w-0 flex-1 flex-col gap-2 sm:max-w-xl sm:flex-row sm:items-center;
+        @apply flex w-full min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center;
     }
 
     .dt-search-scope {
-        @apply h-9 w-full shrink-0 sm:w-44;
+        @apply h-9 w-full shrink-0 phone:w-[11rem] tablet:w-[12rem];
     }
 
     .dt-search-field {
@@ -49,7 +49,7 @@
     }
 
     .dt-search-input-filled {
-        @apply h-9 ps-9 pe-[4.5rem];
+        @apply h-9 ps-9 pe-[4.25rem];
     }
 
     .dt-search-actions {

@@ -108,7 +108,7 @@ export function DataTableFilterSortTrigger<TData>({
                 <Button
                     type="button"
                     variant="outline"
-                    className="dt-trigger-btn"
+                    className="dt-trigger-btn h-9 gap-2"
                     aria-expanded={open}
                 >
                     <span className="dt-trigger-label">
@@ -150,7 +150,7 @@ export function DataTableFilterSortTrigger<TData>({
                                         type="button"
                                         variant="ghost"
                                         size="sm"
-                                        className="dt-clear-sort-btn"
+                                        className="dt-clear-sort-btn h-7 gap-1 px-2 text-xs text-muted-foreground"
                                         onClick={() => table.resetSorting()}
                                     >
                                         <X className="size-3.5" />
@@ -336,7 +336,7 @@ export function DataTableFilterSortTrigger<TData>({
                         type="button"
                         variant="outline"
                         size="sm"
-                        className="dt-panel-action-btn"
+                        className="dt-panel-action-btn h-8"
                         disabled={totalActive === 0}
                         onClick={handleReset}
                     >
@@ -345,7 +345,7 @@ export function DataTableFilterSortTrigger<TData>({
                     <Button
                         type="button"
                         size="sm"
-                        className="dt-panel-action-btn"
+                        className="dt-panel-action-btn h-8"
                         onClick={() => setOpen(false)}
                     >
                         {t('actions.close')}

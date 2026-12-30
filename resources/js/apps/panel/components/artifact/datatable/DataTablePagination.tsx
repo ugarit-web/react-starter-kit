@@ -57,7 +57,7 @@ export function DataTablePagination<TData>({
                         value={`${pageSize}`}
                         onValueChange={(value) => table.setPageSize(Number(value))}
                     >
-                        <SelectTrigger className="dt-pagination-select">
+                        <SelectTrigger className="dt-pagination-select h-8 w-[70px]">
                             <SelectValue placeholder={`${pageSize}`} />
                         </SelectTrigger>
                         <SelectContent side="top">
@@ -82,7 +82,7 @@ export function DataTablePagination<TData>({
                         <Button
                             type="button"
                             variant="outline"
-                            className="dt-pagination-btn-edge"
+                            className="dt-pagination-btn-edge hidden size-8 p-0 lg:flex"
                             disabled={!table.getCanPreviousPage()}
                             onClick={() => table.setPageIndex(0)}
                         >
@@ -94,7 +94,7 @@ export function DataTablePagination<TData>({
                         <Button
                             type="button"
                             variant="outline"
-                            className="dt-pagination-btn"
+                            className="dt-pagination-btn size-8 p-0"
                             disabled={!table.getCanPreviousPage()}
                             onClick={() => table.previousPage()}
                         >
@@ -106,7 +106,7 @@ export function DataTablePagination<TData>({
                         <Button
                             type="button"
                             variant="outline"
-                            className="dt-pagination-btn"
+                            className="dt-pagination-btn size-8 p-0"
                             disabled={!table.getCanNextPage()}
                             onClick={() => table.nextPage()}
                         >
@@ -118,7 +118,7 @@ export function DataTablePagination<TData>({
                         <Button
                             type="button"
                             variant="outline"
-                            className="dt-pagination-btn-edge"
+                            className="dt-pagination-btn-edge hidden size-8 p-0 lg:flex"
                             disabled={!table.getCanNextPage()}
                             onClick={() => table.setPageIndex(totalPages - 1)}
                         >

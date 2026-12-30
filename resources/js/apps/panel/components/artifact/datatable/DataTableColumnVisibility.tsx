@@ -54,7 +54,7 @@ export function DataTableColumnVisibility<TData>({
                 <Button
                     type="button"
                     variant="outline"
-                    className="dt-trigger-btn"
+                    className="dt-trigger-btn h-9 gap-2"
                     aria-expanded={open}
                     aria-label={t('table.show_hide_columns')}
                 >
@@ -124,7 +124,7 @@ export function DataTableColumnVisibility<TData>({
                         type="button"
                         variant="outline"
                         size="sm"
-                        className="dt-panel-action-btn"
+                        className="dt-panel-action-btn h-8"
                         disabled={hiddenCount === 0}
                         onClick={showAll}
                     >
@@ -133,7 +133,7 @@ export function DataTableColumnVisibility<TData>({
                     <Button
                         type="button"
                         size="sm"
-                        className="dt-panel-action-btn"
+                        className="dt-panel-action-btn h-8"
                         onClick={() => setOpen(false)}
                     >
                         {t('actions.close')}
