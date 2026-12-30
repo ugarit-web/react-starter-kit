@@ -19,15 +19,16 @@ interface FullLocaleItem {
 }
 
 /**
- * Exact React counterpart of Vue's `LanguageToggle.vue`.
- * Displays icon + native language name + country name, with dropdown showing code & active checkmark.
+ * Smart language toggle following Ugarit's UX rule:
+ * - When 2 languages exist: displays the *other* language label and switches directly on click.
+ * - When more than 2 languages exist: displays "Select language" / "اختر اللغة" and opens a dropdown with the active checkmark.
  */
 export function LanguageToggle() {
     const page = usePage<{
         locale?: FullLocaleItem | null;
         locales?: FullLocaleItem[];
     }>();
-    const { locale: activeLang, setLocale } = useLocale();
+    const { locale: activeLang, isRtl, setLocale, t } = useLocale();
 
     const currentLocale = page.props.locale ?? null;
     const rawLocales = Array.isArray(page.props.locales)
@@ -59,6 +60,57 @@ export function LanguageToggle() {
         locales[0] ??
         currentLocale;
 
+    const formatLocaleLabel = (item?: FullLocaleItem | null) =>
+        item?.language?.native_name ||
+        item?.native_name ||
+        item?.name ||
+        item?.code ||
+        '';
+
+    // When exactly 2 locales are configured, show the opposite locale and switch in one click.
+    if (locales.length === 2) {
+        const otherLocale =
+            locales.find((item) => item.code !== activeLocale?.code) ??
+            locales.find(
+                (item) =>
+                    normalizeLangCode(item.code) !==
+                    normalizeLangCode(activeLocale?.code),
+            ) ??
+            locales[0];
+
+        return (
+            <Button
+                variant="ghost"
+                onClick={() => {
+                    if (otherLocale) {
+                        void setLocale(otherLocale.code);
+                    }
+                }}
+                className="border-border/50 hover:bg-muted/80 h-9 gap-2 border px-3"
+                aria-label={formatLocaleLabel(otherLocale)}
+            >
+                <Languages className="size-[1.1rem]" />
+                <span className="text-sm font-medium">
+                    {formatLocaleLabel(otherLocale)}
+                    {otherLocale?.country?.native_name && (
+                        <span className="ms-1 text-xs opacity-75">
+                            ({otherLocale.country.native_name})
+                        </span>
+                    )}
+                </span>
+            </Button>
+        );
+    }
+
+    const selectLanguageKey = 'actions.select_language';
+    const translatedSelect = t(selectLanguageKey);
+    const selectLanguageLabel =
+        translatedSelect !== selectLanguageKey
+            ? translatedSelect
+            : isRtl
+              ? 'اختر اللغة'
+              : 'Select language';
+
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -68,15 +120,7 @@ export function LanguageToggle() {
                 >
                     <Languages className="size-[1.1rem]" />
                     <span className="text-sm font-medium">
-                        {activeLocale?.language?.native_name ||
-                            activeLocale?.native_name ||
-                            activeLocale?.code ||
-                            'العربية'}
-                        {activeLocale?.country?.native_name && (
-                            <span className="ms-1 text-xs opacity-75">
-                                ({activeLocale.country.native_name})
-                            </span>
-                        )}
+                        {selectLanguageLabel}
                     </span>
                 </Button>
             </DropdownMenuTrigger>
@@ -97,10 +141,7 @@ export function LanguageToggle() {
                         >
                             <div className="flex flex-col text-start">
                                 <span className="text-sm font-medium">
-                                    {item.language?.native_name ||
-                                        item.native_name ||
-                                        item.name ||
-                                        item.code}
+                                    {formatLocaleLabel(item)}
                                     {item.country?.native_name && (
                                         <span className="ms-1 text-xs opacity-70">
                                             ({item.country.native_name})
