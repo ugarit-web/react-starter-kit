@@ -20,6 +20,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import { useLocale } from "@/hooks/use-locale"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { cn } from "@/lib/utils"
 
@@ -221,6 +222,8 @@ function SidebarTrigger({
   ...props
 }: React.ComponentProps<typeof Button>) {
   const { toggleSidebar, isMobile, state } = useSidebar()
+  const { t } = useLocale()
+  const label = t("actions.toggle_sidebar")
 
   return (
     <Button
@@ -228,6 +231,7 @@ function SidebarTrigger({
       data-slot="sidebar-trigger"
       variant="ghost"
       size="icon"
+      aria-label={label}
       className={cn("h-7 w-7", className)}
       onClick={(event) => {
         onClick?.(event)
@@ -235,8 +239,12 @@ function SidebarTrigger({
       }}
       {...props}
     >
-      {isMobile || state === "collapsed" ? <PanelLeftOpenIcon /> : <PanelLeftCloseIcon />}
-      <span className="sr-only">Toggle sidebar</span>
+      {isMobile || state === "collapsed" ? (
+        <PanelLeftCloseIcon className="size-5" />
+      ) : (
+        <PanelLeftOpenIcon className="size-5" />
+      )}
+      <span className="sr-only">{label}</span>
     </Button>
   )
 }
