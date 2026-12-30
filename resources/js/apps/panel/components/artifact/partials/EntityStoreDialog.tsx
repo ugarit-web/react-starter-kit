@@ -59,7 +59,6 @@ export function EntityStoreDialog({
                             className="hidden lg:flex"
                             data-test={`create-${entity}-button`}
                         >
-                            <Plus className="me-1.5 size-4" />
                             {triggerLabel ?? t('actions.create')}
                         </Button>
                     )}

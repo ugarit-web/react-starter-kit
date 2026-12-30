@@ -111,10 +111,10 @@ export function DataTableFilterSortTrigger<TData>({
                     className="dt-trigger-btn h-9 gap-2"
                     aria-expanded={open}
                 >
-                    <span className="dt-trigger-label">
+                    <span className="dt-trigger-label me-4">
                         {t('table.filter_and_sort')}
                     </span>
-                    <ListFilter className="size-4" aria-hidden="true" />
+                    <ListFilter className="size-5" aria-hidden="true" />
                     {totalActive > 0 && (
                         <Badge variant="secondary" className="dt-trigger-badge">
                             {totalActive}

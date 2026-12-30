@@ -58,10 +58,10 @@ export function DataTableColumnVisibility<TData>({
                     aria-expanded={open}
                     aria-label={t('table.show_hide_columns')}
                 >
-                    <span className="dt-trigger-label">
+                    <span className="dt-trigger-label me-4">
                         {t('table.show_hide_columns')}
                     </span>
-                    <Columns3 className="size-4" aria-hidden="true" />
+                    <Columns3 className="size-5" aria-hidden="true" />
                     {hiddenCount > 0 && (
                         <Badge variant="secondary" className="dt-trigger-badge">
                             {visibleCount}/{hideableColumns.length}
