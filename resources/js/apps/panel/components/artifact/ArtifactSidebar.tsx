@@ -18,10 +18,12 @@ export function ArtifactSidebar() {
     const toggle = useModuleSidebarStore((state) => state.toggle);
 
     const groups = [
-        { key: 'core', label: 'Core' },
-        { key: 'iam', label: 'IAM' },
-        { key: 'business', label: 'Business' },
-        { key: 'domain', label: 'Domain' },
+        { key: 'access_security', labelKey: 'navigation.groups.access_security', fallback: 'Access & Security' },
+        { key: 'master_data', labelKey: 'navigation.groups.master_data', fallback: 'Master Data' },
+        { key: 'operations', labelKey: 'navigation.groups.operations', fallback: 'Operations' },
+        { key: 'catalog_assets', labelKey: 'navigation.groups.catalog_assets', fallback: 'Catalog & Assets' },
+        { key: 'globalization', labelKey: 'navigation.groups.globalization', fallback: 'Globalization' },
+        { key: 'system_settings', labelKey: 'navigation.groups.system_settings', fallback: 'System Settings' },
     ] as const;
 
     return (
@@ -63,7 +65,9 @@ export function ArtifactSidebar() {
                             <div key={group.key} className="space-y-1">
                                 {open && (
                                     <p className="px-2 text-[11px] font-medium uppercase text-muted-foreground">
-                                        {group.label}
+                                        {t(group.labelKey) !== group.labelKey
+                                            ? t(group.labelKey)
+                                            : group.fallback}
                                     </p>
                                 )}
                                 {items.map((item) => {
