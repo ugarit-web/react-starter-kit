@@ -14,7 +14,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useLocale } from '@/hooks/use-locale';
-import { login, register } from '@/routes';
+import { dashboard, login, register } from '@/routes';
 
 /**
  * Welcome Page — Ugarit React Web Application
@@ -131,7 +131,7 @@ export default function Welcome() {
                         <div className="flex flex-wrap items-center gap-3 pt-2">
                             {user ? (
                                 <Button asChild size="lg">
-                                    <Link href="/panel" className="gap-2">
+                                    <Link href={dashboard()} className="gap-2">
                                         <span>
                                             {isRtl ? 'فتح لوحة التحكم' : 'Open Panel'}
                                         </span>

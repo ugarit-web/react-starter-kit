@@ -12,6 +12,7 @@ import {
 } from '@/components/ui/sheet';
 import { useAppearance } from '@/hooks/use-appearance';
 import { useLocale } from '@/hooks/use-locale';
+import { dashboard } from '@/routes';
 
 /**
  * Clean, localized, RTL/LTR-aware public navigation bar mirroring Vue's `components/web/Header.vue`.
@@ -112,7 +113,7 @@ export function WebHeader() {
 
                     {user ? (
                         <Button asChild size="sm">
-                            <Link href="/panel">{t('pages.dashboard')}</Link>
+                            <Link href={dashboard()}>{t('pages.dashboard')}</Link>
                         </Button>
                     ) : (
                         <>
