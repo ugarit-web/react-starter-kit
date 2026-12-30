@@ -229,9 +229,15 @@ export function UgaritI18nProvider({
 
     const setLocale = useCallback(
         async (code: string) => {
+            const previousLocale = locale;
+            const previousStored =
+                typeof window !== 'undefined'
+                    ? localStorage.getItem('locale')
+                    : null;
+            const maxAge = 365 * 24 * 60 * 60;
+
             if (typeof window !== 'undefined') {
                 localStorage.setItem('locale', code);
-                const maxAge = 365 * 24 * 60 * 60;
                 document.cookie = `locale=${code};path=/;max-age=${maxAge};SameSite=Lax`;
             }
 
@@ -243,10 +249,21 @@ export function UgaritI18nProvider({
                 {
                     preserveScroll: true,
                     preserveState: false,
+                    onError: () => {
+                        if (typeof window !== 'undefined') {
+                            if (previousStored !== null) {
+                                localStorage.setItem('locale', previousStored);
+                            } else {
+                                localStorage.removeItem('locale');
+                            }
+                            document.cookie = `locale=${previousLocale};path=/;max-age=${maxAge};SameSite=Lax`;
+                        }
+                        void applyLocale(previousLocale);
+                    },
                 },
             );
         },
-        [applyLocale],
+        [applyLocale, locale],
     );
 
     const contextValue = useMemo<I18nContextValue>(

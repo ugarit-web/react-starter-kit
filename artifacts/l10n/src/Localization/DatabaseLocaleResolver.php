@@ -78,12 +78,39 @@ class DatabaseLocaleResolver implements LocaleResolver
 
     public function available(): array
     {
-        return array_keys(array_filter($this->locales(), fn (array $locale) => $locale['active']));
+        $locales = $this->locales();
+
+        // When no database locale rows exist yet, fall back to the same config source as LocaleHelper.
+        if ($locales === []) {
+            return $this->configLocaleCodes();
+        }
+
+        return array_keys(array_filter($locales, fn (array $locale) => $locale['active']));
     }
 
     public function isAvailable(string $code): bool
     {
+        $locales = $this->locales();
+
+        if ($locales === []) {
+            return in_array($code, $this->configLocaleCodes(), true);
+        }
+
         return ($this->find($code)['active'] ?? false) === true;
+    }
+
+    /**
+     * Resolve supported locale codes from configuration when the locales table is empty.
+     *
+     * @return array<int, string>
+     */
+    protected function configLocaleCodes(): array
+    {
+        $configLocales = config('i18n.supported_locales')
+            ?? config('locale.available_locales')
+            ?? [];
+
+        return is_array($configLocales) ? array_map('strval', array_keys($configLocales)) : [];
     }
 
     public function storageColumn(): string

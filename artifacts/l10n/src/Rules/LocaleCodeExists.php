@@ -4,6 +4,7 @@ namespace Ugarit\Artifacts\L10n\Rules;
 
 use Closure;
 use Heritage\Contracts\Validation\ValidationRule;
+use Heritage\Translation\Locales;
 use Ugarit\Artifacts\L10n\Models\Locale;
 
 class LocaleCodeExists implements ValidationRule
@@ -20,8 +21,20 @@ class LocaleCodeExists implements ValidationRule
 
             return;
         }
+
+        $code = trim($value);
+
+        // When the locales table has no rows yet, accept codes reported available by the resolver config fallback.
+        if (! Locale::query()->exists()) {
+            if (! Locales::resolver()->isAvailable($code)) {
+                $fail(__('The selected :attribute is invalid.'));
+            }
+
+            return;
+        }
+
         [$languageCode, $countryCode] = array_pad(
-            explode('-', trim($value)),
+            explode('-', $code),
             2,
             null
         );
