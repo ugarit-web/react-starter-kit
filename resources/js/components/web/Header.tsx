@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/sheet';
 import { useAppearance } from '@/hooks/use-appearance';
 import { useLocale } from '@/hooks/use-locale';
-import { dashboard } from '@/routes';
+import { dashboard, home, login, register } from '@/routes';
 
 /**
  * Clean, localized, RTL/LTR-aware public navigation bar mirroring Vue's `components/web/Header.vue`.
@@ -26,9 +26,9 @@ export function WebHeader() {
 
     const user = page.props.auth?.user ?? null;
     const localeCode = locale || 'ar';
-    const homeHref = `/${localeCode}`;
-    const loginHref = `/${localeCode}/login`;
-    const registerHref = `/${localeCode}/register`;
+    const homeHref = home().url;
+    const loginHref = login().url;
+    const registerHref = register().url;
 
     const alternateLocale =
         locales.find(
@@ -189,7 +189,7 @@ export function WebHeader() {
                                     {user ? (
                                         <Button asChild>
                                             <Link
-                                                href="/panel"
+                                                href={dashboard()}
                                                 onClick={() =>
                                                     setMobileMenuOpen(false)
                                                 }

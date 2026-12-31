@@ -1,6 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { useLocale } from '@/hooks/use-locale';
+import { dashboard, home, login, register } from '@/routes';
 
 /**
  * Minimal localized footer mirroring Vue's `components/web/Footer.vue`.
@@ -8,12 +9,11 @@ import { useLocale } from '@/hooks/use-locale';
 export function WebFooter() {
     const page = usePage<{ auth?: { user?: unknown } }>();
     const user = page.props.auth?.user ?? null;
-    const { locale, isRtl, t } = useLocale();
+    const { isRtl, t } = useLocale();
 
-    const localeCode = locale || 'ar';
-    const homeHref = `/${localeCode}`;
-    const loginHref = `/${localeCode}/login`;
-    const registerHref = `/${localeCode}/register`;
+    const homeHref = home().url;
+    const loginHref = login().url;
+    const registerHref = register().url;
 
     return (
         <footer className="mt-auto w-full border-t border-border/70 bg-card">
@@ -52,7 +52,7 @@ export function WebFooter() {
                     </Link>
                     {user ? (
                         <Link
-                            href="/panel"
+                            href={dashboard()}
                             className="transition-colors hover:text-primary"
                         >
                             {t('pages.dashboard')}

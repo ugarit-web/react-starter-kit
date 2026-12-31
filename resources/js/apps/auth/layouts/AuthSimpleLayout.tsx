@@ -1,7 +1,8 @@
-import { Link, usePage } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import LogoIcon from '@/components/shared/brand/LogoIcon';
 import { useLocale } from '@/hooks/use-locale';
+import { home } from '@/routes';
 
 interface AuthSimpleLayoutProps {
     title?: string;
@@ -17,10 +18,8 @@ export default function AuthSimpleLayout({
     description = '',
     children,
 }: AuthSimpleLayoutProps) {
-    const page = usePage<{ locale?: { code?: string } | null }>();
     const { dir } = useLocale();
-    const localeCode = page.props.locale?.code || '';
-    const homeHref = localeCode ? `/${localeCode}` : '/';
+    const homeHref = home().url;
 
     return (
         <div
