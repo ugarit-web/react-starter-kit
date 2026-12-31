@@ -1,0 +1,38 @@
+<?php
+
+declare(strict_types=1);
+
+use Heritage\Database\Migrations\Migration;
+use Heritage\Database\Schema\Blueprint;
+use Heritage\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('classifications', function (Blueprint $table) {
+            // Primary unique identifier
+            $table->id();
+
+            // Active (true/false flag)
+            $table->boolean('active');
+
+            // Soft deletion timestamp for auditing and data safety
+            $table->softDeletes();
+
+            // Record creation and update timestamps
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('classifications');
+    }
+};

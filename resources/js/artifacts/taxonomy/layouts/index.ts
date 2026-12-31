@@ -1,0 +1,1 @@
+export { TaxonomyLayout } from './TaxonomyLayout';

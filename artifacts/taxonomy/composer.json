@@ -1,0 +1,31 @@
+{
+    "name": "ugarit-artifacts/taxonomy",
+    "description": "Taxonomy artifact for categorizations, vocabularies, and tagging",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Muath R Abu Ouda",
+            "email": "muathrabuouda@hotmail.com",
+            "role": "Vision Leader of Ugarit"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "ugarit/framework": "^1.00.00"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ugarit\\Artifacts\\Taxonomy\\": "src/",
+            "Ugarit\\Artifacts\\Taxonomy\\Database\\Factories\\": "database/factories/",
+            "Ugarit\\Artifacts\\Taxonomy\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "ugarit": {
+            "providers": [
+                "Ugarit\\Artifacts\\Taxonomy\\Providers\\TaxonomyServiceProvider"
+            ]
+        }
+    }
+}
