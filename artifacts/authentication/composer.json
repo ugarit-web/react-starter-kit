@@ -1,6 +1,6 @@
 {
     "name": "ugarit-artifacts/authentication",
-    "description": "Two-Factor Authentication (2FA) and WebAuthn Passkeys persistence extensions for Ugarit Starter Kits",
+    "description": "Authentication Flows and Session Management Artifact for Ugarit",
     "type": "library",
     "license": "MIT",
     "authors": [
@@ -12,11 +12,13 @@
     ],
     "require": {
         "php": "^8.3",
-        "ugarit/framework": "^1.05.00"
+        "ugarit/framework": "^1.00.00"
     },
     "autoload": {
         "psr-4": {
-            "Ugarit\\Artifacts\\Authentication\\": "src/"
+            "Ugarit\\Artifacts\\Authentication\\": "src/",
+            "Ugarit\\Artifacts\\Authentication\\Database\\Factories\\": "database/factories/",
+            "Ugarit\\Artifacts\\Authentication\\Database\\Seeders\\": "database/seeders/"
         }
     },
     "extra": {

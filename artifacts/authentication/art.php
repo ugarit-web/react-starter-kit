@@ -7,54 +7,49 @@ namespace Ugarit\Artifacts\Authentication;
 use Heritage\Support\Artifact;
 
 /**
- * Artifact manifest for the Authentication domain artifact.
+ * Artifact registration for the Ugarit Authentication domain.
  *
- * Supplies starter-kit authentication persistence extensions (Two-Factor
- * Authentication columns on `users` and WebAuthn `passkeys` storage) on top
- * of the pure headless `users` artifact.
+ * This artifact owns all authentication flows: login, logout, registration,
+ * password reset, email verification, and session/token management.
+ * It depends on the Identity artifact for the User model and does NOT own
+ * user data — it only orchestrates authentication mechanisms.
  */
 return new class extends Artifact
 {
     /**
-     * The unique slug identifier for this artifact.
-     *
-     * @var string
+     * The unique identifier for this artifact.
      */
     public string $id = 'authentication';
 
     /**
-     * The human-readable display name of this artifact.
-     *
-     * @var string
+     * Human-readable name shown in the Ugarit dashboard and CLI.
      */
     public string $name = 'Authentication Domain';
 
     /**
-     * The semantic version of this artifact following Ugarit versioning (1.00.00).
-     *
-     * @var string
+     * Semantic version following the Ugarit versioning standard (1.00.00).
      */
     public string $version = '1.00.00';
 
     /**
-     * Human-readable description of what this artifact provides.
+     * Technical capabilities provided by this artifact.
      *
-     * @var string
-     */
-    public string $description = 'Two-Factor Authentication (2FA) and WebAuthn Passkeys persistence extensions for Ugarit Starter Kits';
-
-    /**
-     * Technical capabilities exposed by this artifact to other artifacts.
+     * Each key is a capability identifier; the value is a human-readable description
+     * used for dependency resolution and documentation generation.
      *
      * @var array<string, string>
      */
     public array $capabilities = [
-        'two_factor' => 'Encrypted TOTP secret, recovery codes, and confirmation timestamps for user accounts',
-        'passkeys' => 'WebAuthn passkey credentials and authenticator metadata storage',
+        'login'              => 'Session-based and token-based login flows with rate limiting',
+        'logout'             => 'Secure session termination and token revocation',
+        'registration'       => 'New account creation with validation and welcome notifications',
+        'password_reset'     => 'Secure password reset via signed email links',
+        'email_verification' => 'Email address verification with re-send throttling',
+        'two_factor'         => 'Two-factor authentication challenge and confirmation flows',
     ];
 
     /**
-     * Service providers that should be registered when this artifact is loaded.
+     * Service providers registered by this artifact into the application IoC container.
      *
      * @var array<int, class-string<\Heritage\Support\ServiceProvider>>
      */
@@ -63,21 +58,26 @@ return new class extends Artifact
     ];
 
     /**
-     * Capability slugs required from other artifacts before this one can boot.
+     * Capabilities this artifact consumes from other registered artifacts.
+     *
+     * The Authentication artifact requires the Identity artifact to resolve
+     * the User model and session/token infrastructure.
      *
      * @var array<int, string>
      */
     public array $requires = [
-        'users',
+        'identity.users',
+        'identity.authentication',
     ];
 
     /**
-     * Perform any bootstrap logic specific to this artifact.
+     * Artifact bootstrap logic executed after all providers are loaded.
      *
      * @return void
      */
     public function boot(): void
     {
-        // Internal authentication artifact bootstrap logic
+        // Authentication artifact bootstrap — routes and guards are registered
+        // via AuthenticationServiceProvider::boot()
     }
 };

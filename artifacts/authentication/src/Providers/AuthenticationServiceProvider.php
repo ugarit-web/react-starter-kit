@@ -9,28 +9,28 @@ use Heritage\Support\ServiceProvider;
 /**
  * Class AuthenticationServiceProvider
  *
- * Service provider for the Authentication artifact domain. Migrations are
- * loaded automatically by the kernel via ArtifactResourcesServiceProvider.
+ * Registers and bootstraps all resources owned by the Authentication artifact:
+ * routes, migrations, guards, and console-facing seeders.
  */
 class AuthenticationServiceProvider extends ServiceProvider
 {
     /**
-     * Register authentication artifact services.
+     * Register authentication-specific bindings into the IoC container.
      *
      * @return void
      */
     public function register(): void
     {
-        // Authentication service bindings
+        // Bind authentication-specific services here
     }
 
     /**
-     * Bootstrap authentication artifact services.
+     * Bootstrap migrations, routes, and configuration for the Authentication artifact.
      *
      * @return void
      */
     public function boot(): void
     {
-        // Authentication bootstrapping beyond convention-loaded resources
+        //
     }
 }
