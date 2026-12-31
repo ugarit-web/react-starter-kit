@@ -1,0 +1,31 @@
+{
+    "name": "ugarit-artifacts/authorization",
+    "description": "Centralized Role-Based and Permission-Based Access Control domain for Ugarit Ecosystem",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Muath R Abu Ouda",
+            "email": "muathrabuouda@hotmail.com",
+            "role": "Vision Leader of Ugarit"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "ugarit/framework": "^1.00.00"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ugarit\\Artifacts\\Authorization\\": "src/",
+            "Ugarit\\Artifacts\\Authorization\\Database\\Factories\\": "database/factories/",
+            "Ugarit\\Artifacts\\Authorization\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "ugarit": {
+            "providers": [
+                "Ugarit\\Artifacts\\Authorization\\Providers\\AuthorizationServiceProvider"
+            ]
+        }
+    }
+}
