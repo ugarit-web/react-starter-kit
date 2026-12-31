@@ -68,9 +68,14 @@ return [
         'i18n' => true,
         'l10n' => true,
         'geography' => true,
+        'taxonomy' => true,
+        'registry' => true,
         'queues' => true,
         'users' => true,
+        'identity' => true,
         'authentication' => true,
+        'authorization' => true,
+        'company' => true,
     ],
 
     /*
