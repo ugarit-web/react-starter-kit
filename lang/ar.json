@@ -6,6 +6,7 @@
     "actions.edit": "تعديل",
     "actions.delete": "حذف",
     "actions.destroy": "حذف",
+    "actions.select_language": "اختر اللغة",
     "actions.save": "حفظ",
     "actions.apply": "تطبيق",
     "actions.search": "بحث",

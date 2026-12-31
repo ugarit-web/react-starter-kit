@@ -6,6 +6,7 @@
     "actions.edit": "Edit",
     "actions.delete": "Delete",
     "actions.destroy": "Delete",
+    "actions.select_language": "Select language",
     "actions.save": "Save",
     "actions.apply": "Apply",
     "actions.search": "Search",
