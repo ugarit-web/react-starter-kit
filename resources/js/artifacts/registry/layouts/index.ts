@@ -1,0 +1,1 @@
+export { RegistryLayout } from './RegistryLayout';

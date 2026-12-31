@@ -1,0 +1,484 @@
+import { Head, Link } from '@inertiajs/react';
+import {
+    Boxes,
+    CalendarPlus,
+    ChevronLeft,
+    Clock,
+    Database,
+    Languages,
+    Package,
+    PencilLine,
+    Plus,
+    Workflow,
+    type LucideIcon,
+} from 'lucide-react';
+import { RegistryLayout } from '@artifact/registry/layouts';
+import { registryEntities } from '@artifact/registry/navigation';
+import type {
+    ArtifactSummary,
+    SummaryEntity,
+} from '@artifact/registry/types/artifact/summary';
+import HeadingSmall from '@/components/heading-small';
+import { Badge } from '@/components/ui/badge';
+import { Card } from '@/components/ui/card';
+import { useLocale } from '@/hooks/use-locale';
+import { toDisplayString } from '@/lib/formatValue';
+import { show } from '@/routes/registry/artifact';
+import type { BreadcrumbItem } from '@/types';
+
+interface Props {
+    /** The summary of the artifact, read by ShowArtifactCapability. */
+    data: ArtifactSummary;
+}
+
+/**
+ * Registry artifact summary page matching Vue's `panel/Show.vue.stub` 1:1:
+ * identity header, 5 stat cards with hints, 2-column entity cards grid,
+ * latest activity (`data.recent`), and artifact manifest details.
+ */
+export default function Show({ data }: Props) {
+    const { locale, t, dir } = useLocale();
+
+    const breadcrumbItems: BreadcrumbItem[] = [
+        { title: t('registry::artifact.name'), href: show().url },
+        { title: t('pages.summary'), href: show().url },
+    ];
+
+    const iconMap = new Map<string, LucideIcon>(
+        registryEntities().map((item) => [
+            toDisplayString(item.href),
+            item.icon as LucideIcon,
+        ]),
+    );
+
+    const entityIcon = (entity: SummaryEntity): LucideIcon =>
+        (entity.url ? iconMap.get(entity.url) : undefined) ?? Database;
+
+    const entityTitle = (lang: string) =>
+        t(`registry::${lang}.plural_definite`);
+
+    const formatNumber = (value: number) =>
+        new Intl.NumberFormat(locale).format(value ?? 0);
+
+    const elapsed = (iso?: string) => {
+        if (!iso) {
+            return '';
+        }
+        const seconds = Math.round(
+            (new Date(iso).getTime() - Date.now()) / 1000,
+        );
+        const rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
+        const units: [Intl.RelativeTimeFormatUnit, number][] = [
+            ['year', 31536000],
+            ['month', 2592000],
+            ['week', 604800],
+            ['day', 86400],
+            ['hour', 3600],
+            ['minute', 60],
+        ];
+        for (const [unit, size] of units) {
+            if (Math.abs(seconds) >= size) {
+                return rtf.format(Math.round(seconds / size), unit);
+            }
+        }
+        return rtf.format(seconds, 'second');
+    };
+
+    const stats = [
+        {
+            key: 'entities',
+            icon: Boxes,
+            value: data.stats.entities,
+            hint: null,
+        },
+        {
+            key: 'records',
+            icon: Database,
+            value: data.stats.records,
+            hint: null,
+        },
+        {
+            key: 'created_this_month',
+            icon: CalendarPlus,
+            value: data.stats.created_this_month,
+            hint: null,
+        },
+        {
+            key: 'translations',
+            icon: Languages,
+            value: data.stats.translations,
+            hint: t('summary.stats.translatable', {
+                count: String(data.stats.translatable),
+            }),
+        },
+        {
+            key: 'capabilities',
+            icon: Workflow,
+            value: data.stats.capabilities,
+            hint: t('summary.stats.features', {
+                count: String(data.stats.features),
+            }),
+        },
+    ];
+
+    const entities = data.entities ?? [];
+    const recent = data.recent ?? [];
+
+    return (
+        <>
+            <Head title={t('registry::artifact.name')} />
+
+            <RegistryLayout breadcrumbs={breadcrumbItems}>
+                <div dir={dir} className="space-y-4">
+                    {/* Header: the artifact and its identity */}
+                    <div className="bg-primary/3 ring-primary/5 flex flex-col gap-3 p-4 ring-1 sm:flex-row sm:items-center sm:justify-between">
+                        <HeadingSmall
+                            title={t('registry::artifact.name')}
+                            description={t('registry::artifact.description')}
+                        />
+
+                        <div className="flex flex-wrap items-center gap-2">
+                            <Badge variant="outline" className="gap-1 font-mono">
+                                <Package className="size-3.5" />
+                                {data.artifact.id}
+                            </Badge>
+                            {data.artifact.version && (
+                                <Badge variant="secondary">
+                                    {t('summary.version', {
+                                        version: data.artifact.version,
+                                    })}
+                                </Badge>
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Totals */}
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+                        {stats.map(({ key, icon: Icon, value, hint }) => (
+                            <Card
+                                key={key}
+                                className="group bg-primary/3 relative gap-3 overflow-hidden border-none p-5"
+                            >
+                                <div className="bg-primary/10 text-primary rounded-soft flex size-10 items-center justify-center transition-transform group-hover:scale-110">
+                                    <Icon className="size-5" />
+                                </div>
+                                <div>
+                                    <p className="text-muted-foreground text-xs font-bold tracking-wider uppercase">
+                                        {t(`summary.stats.${key}`)}
+                                    </p>
+                                    <p className="mt-1 text-2xl font-medium tabular-nums">
+                                        {formatNumber(value)}
+                                    </p>
+                                    {hint && (
+                                        <p className="text-muted-foreground mt-1 text-xs">
+                                            {hint}
+                                        </p>
+                                    )}
+                                </div>
+
+                                {/* Background icon */}
+                                <Icon className="absolute -bottom-4 size-24 rotate-12 opacity-[0.03] ltr:-right-4 rtl:-left-4" />
+                            </Card>
+                        ))}
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+                        {/* Entities */}
+                        <section className="bg-primary/3 flex flex-col gap-4 p-4 lg:col-span-8">
+                            <div className="flex items-center gap-2">
+                                <Boxes className="text-primary size-4" />
+                                <h3 className="text-sm font-bold tracking-wide uppercase">
+                                    {t('summary.entities.title')}
+                                </h3>
+                            </div>
+
+                            {entities.length === 0 && (
+                                <p className="text-muted-foreground py-6 text-center text-sm">
+                                    {t('summary.entities.empty')}
+                                </p>
+                            )}
+
+                            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                                {entities.map((entity) => {
+                                    const Icon = entityIcon(entity);
+                                    const cardContent = (
+                                        <Card className="bg-background/60 group-hover:bg-background h-full gap-3 border-none p-4 transition-colors">
+                                            <div className="flex items-center gap-3">
+                                                <div className="bg-primary/10 text-primary flex size-11 shrink-0 items-center justify-center rounded-xl">
+                                                    <Icon className="size-5" />
+                                                </div>
+                                                <div className="min-w-0 flex-1">
+                                                    <p className="truncate text-sm font-bold">
+                                                        {entityTitle(entity.lang)}
+                                                    </p>
+                                                    <p className="text-muted-foreground truncate font-mono text-[11px]">
+                                                        {entity.table}
+                                                    </p>
+                                                </div>
+                                                <div className="text-end">
+                                                    <p className="text-xl font-medium tabular-nums">
+                                                        {formatNumber(
+                                                            entity.records,
+                                                        )}
+                                                    </p>
+                                                    <p className="text-muted-foreground text-[11px]">
+                                                        {t(
+                                                            'summary.entities.records',
+                                                        )}
+                                                    </p>
+                                                </div>
+                                                {entity.url && (
+                                                    <ChevronLeft className="text-muted-foreground size-4 transition-transform group-hover:-translate-x-1 ltr:rotate-180 ltr:group-hover:translate-x-1" />
+                                                )}
+                                            </div>
+
+                                            <div className="flex flex-wrap gap-1.5">
+                                                {!entity.available && (
+                                                    <Badge variant="destructive">
+                                                        {t(
+                                                            'summary.entities.unavailable',
+                                                        )}
+                                                    </Badge>
+                                                )}
+                                                {entity.created_this_month >
+                                                    0 && (
+                                                    <Badge variant="secondary">
+                                                        <CalendarPlus className="size-3" />
+                                                        {t(
+                                                            'summary.entities.this_month',
+                                                            {
+                                                                count: String(
+                                                                    entity.created_this_month,
+                                                                ),
+                                                            },
+                                                        )}
+                                                    </Badge>
+                                                )}
+                                                {entity.active !== null && (
+                                                    <Badge variant="outline">
+                                                        {t(
+                                                            'summary.entities.active',
+                                                            {
+                                                                count: String(
+                                                                    entity.active,
+                                                                ),
+                                                            },
+                                                        )}
+                                                    </Badge>
+                                                )}
+                                                {Boolean(entity.trashed) && (
+                                                    <Badge variant="outline">
+                                                        {t(
+                                                            'summary.entities.trashed',
+                                                            {
+                                                                count: String(
+                                                                    entity.trashed,
+                                                                ),
+                                                            },
+                                                        )}
+                                                    </Badge>
+                                                )}
+                                                {entity.translatable && (
+                                                    <Badge variant="outline">
+                                                        <Languages className="size-3" />
+                                                        {t(
+                                                            'summary.entities.translations',
+                                                            {
+                                                                count: String(
+                                                                    entity.translations,
+                                                                ),
+                                                            },
+                                                        )}
+                                                    </Badge>
+                                                )}
+                                                <Badge variant="outline">
+                                                    <Workflow className="size-3" />
+                                                    {t(
+                                                        'summary.entities.capabilities',
+                                                        {
+                                                            count: String(
+                                                                entity
+                                                                    .capabilities
+                                                                    .length,
+                                                            ),
+                                                        },
+                                                    )}
+                                                </Badge>
+                                                {entity.features.length > 0 && (
+                                                    <Badge variant="outline">
+                                                        {t(
+                                                            'summary.entities.features',
+                                                            {
+                                                                count: String(
+                                                                    entity
+                                                                        .features
+                                                                        .length,
+                                                                ),
+                                                            },
+                                                        )}
+                                                    </Badge>
+                                                )}
+                                            </div>
+                                        </Card>
+                                    );
+
+                                    return entity.url ? (
+                                        <Link
+                                            key={entity.model}
+                                            href={entity.url}
+                                            className="group"
+                                        >
+                                            {cardContent}
+                                        </Link>
+                                    ) : (
+                                        <div key={entity.model} className="group">
+                                            {cardContent}
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </section>
+
+                        {/* Sidebar: Latest activity & Artifact details */}
+                        <div className="flex flex-col gap-4 lg:col-span-4">
+                            <section className="border-primary/7 bg-card flex flex-col gap-3 rounded-xl border p-4">
+                                <div className="flex items-center gap-2">
+                                    <Clock className="text-primary size-4" />
+                                    <h3 className="text-sm font-bold tracking-wide uppercase">
+                                        {t('summary.recent.title')}
+                                    </h3>
+                                </div>
+
+                                {recent.length === 0 && (
+                                    <p className="text-muted-foreground py-6 text-center text-sm">
+                                        {t('summary.recent.empty')}
+                                    </p>
+                                )}
+
+                                {recent.map((record) => {
+                                    const rowContent = (
+                                        <>
+                                            <div className="bg-primary/10 text-primary flex size-8 shrink-0 items-center justify-center rounded-full">
+                                                {record.created ? (
+                                                    <Plus className="size-4" />
+                                                ) : (
+                                                    <PencilLine className="size-4" />
+                                                )}
+                                            </div>
+                                            <div className="min-w-0 flex-1">
+                                                <p className="truncate text-sm font-medium">
+                                                    {record.label}
+                                                </p>
+                                                <p className="text-muted-foreground truncate text-xs">
+                                                    {t(
+                                                        record.created
+                                                            ? 'summary.recent.created'
+                                                            : 'summary.recent.updated',
+                                                    )}{' '}
+                                                    · {entityTitle(record.lang)}
+                                                </p>
+                                            </div>
+                                            <time
+                                                dateTime={record.updated_at}
+                                                className="text-muted-foreground shrink-0 text-[11px]"
+                                            >
+                                                {elapsed(record.updated_at)}
+                                            </time>
+                                        </>
+                                    );
+
+                                    return record.url ? (
+                                        <Link
+                                            key={`${record.entity}-${record.id}`}
+                                            href={record.url}
+                                            className="hover:bg-primary/3 flex items-center gap-3 rounded-lg p-2 transition-colors"
+                                        >
+                                            {rowContent}
+                                        </Link>
+                                    ) : (
+                                        <div
+                                            key={`${record.entity}-${record.id}`}
+                                            className="flex items-center gap-3 rounded-lg p-2"
+                                        >
+                                            {rowContent}
+                                        </div>
+                                    );
+                                })}
+                            </section>
+
+                            <section className="border-primary/7 bg-card flex flex-col gap-3 rounded-xl border p-4">
+                                <div className="flex items-center gap-2">
+                                    <Package className="text-primary size-4" />
+                                    <h3 className="text-sm font-bold tracking-wide uppercase">
+                                        {t('summary.artifact.title')}
+                                    </h3>
+                                </div>
+
+                                <dl className="grid grid-cols-3 gap-x-3 gap-y-2 text-sm">
+                                    <dt className="text-muted-foreground">
+                                        {t('summary.artifact.name')}
+                                    </dt>
+                                    <dd className="col-span-2 font-medium">
+                                        {data.artifact.name}
+                                    </dd>
+
+                                    <dt className="text-muted-foreground">
+                                        {t('summary.artifact.version')}
+                                    </dt>
+                                    <dd className="col-span-2 font-mono">
+                                        {data.artifact.version ?? '—'}
+                                    </dd>
+
+                                    <dt className="text-muted-foreground">
+                                        {t('summary.artifact.requires')}
+                                    </dt>
+                                    <dd className="col-span-2 flex flex-wrap gap-1">
+                                        {data.artifact.requires.map((slug) => (
+                                            <Badge
+                                                key={slug}
+                                                variant="outline"
+                                                className="font-mono"
+                                            >
+                                                {slug}
+                                            </Badge>
+                                        ))}
+                                        {data.artifact.requires.length ===
+                                            0 && (
+                                            <span className="text-muted-foreground">
+                                                {t('summary.artifact.none')}
+                                            </span>
+                                        )}
+                                    </dd>
+
+                                    <dt className="text-muted-foreground">
+                                        {t('summary.artifact.provides')}
+                                    </dt>
+                                    <dd className="col-span-2 flex flex-col gap-1">
+                                        {data.artifact.provides.map(
+                                            (provided) => (
+                                                <p key={provided.slug}>
+                                                    <span className="font-mono text-xs">
+                                                        {provided.slug}
+                                                    </span>
+                                                    <span className="text-muted-foreground block text-xs">
+                                                        {provided.description}
+                                                    </span>
+                                                </p>
+                                            ),
+                                        )}
+                                        {data.artifact.provides.length ===
+                                            0 && (
+                                            <span className="text-muted-foreground">
+                                                {t('summary.artifact.none')}
+                                            </span>
+                                        )}
+                                    </dd>
+                                </dl>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </RegistryLayout>
+        </>
+    );
+}

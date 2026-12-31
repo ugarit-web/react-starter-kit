@@ -1,0 +1,9 @@
+import type { ColumnDef } from '@tanstack/react-table';
+import type { Model } from '@artifact/registry/types/model/model';
+
+/**
+ * Default column definitions for Models DataTable.
+ */
+export const columns: ColumnDef<Model, unknown>[] = [
+    { accessorKey: 'id', header: 'ID' },
+];

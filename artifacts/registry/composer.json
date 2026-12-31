@@ -1,0 +1,31 @@
+{
+    "name": "ugarit-artifacts/registry",
+    "description": "Central registry and reference infrastructure for artifacts, models, morph maps, and system constants",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Muath R Abu Ouda",
+            "email": "muathrabuouda@hotmail.com",
+            "role": "Vision Leader of Ugarit"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "ugarit/framework": "^1.00.00"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ugarit\\Artifacts\\Registry\\": "src/",
+            "Ugarit\\Artifacts\\Registry\\Database\\Factories\\": "database/factories/",
+            "Ugarit\\Artifacts\\Registry\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "ugarit": {
+            "providers": [
+                "Ugarit\\Artifacts\\Registry\\Providers\\RegistryServiceProvider"
+            ]
+        }
+    }
+}
