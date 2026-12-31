@@ -1,9 +1,17 @@
 <?php
 
+declare(strict_types=1);
+
 use Heritage\Database\Migrations\Migration;
 use Heritage\Database\Schema\Blueprint;
 use Heritage\Support\Facades\Schema;
 
+/**
+ * Migration: create_password_reset_tokens_table
+ *
+ * Owned by the Authentication artifact. Stores short-lived tokens used
+ * for email-based password reset flows.
+ */
 return new class extends Migration
 {
     /**
@@ -12,18 +20,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('password_reset_tokens', function (Blueprint $table) {
+            // User email address — acts as primary key (one token per email)
             $table->string('email')->primary();
-            $table->string('token');
-            $table->timestamp('created_at')->nullable();
-        });
 
-        Schema::create('sessions', function (Blueprint $table) {
-            $table->string('id')->primary();
-            $table->foreignId('user_id')->nullable()->index();
-            $table->string('ip_address', 45)->nullable();
-            $table->text('user_agent')->nullable();
-            $table->longText('payload');
-            $table->integer('last_activity')->index();
+            // Hashed reset token value sent to the user's inbox
+            $table->string('token');
+
+            // Timestamp when the token was created (used for expiry checks)
+            $table->timestamp('created_at')->nullable();
         });
     }
 
@@ -33,6 +37,5 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('password_reset_tokens');
-        Schema::dropIfExists('sessions');
     }
 };

@@ -1,9 +1,16 @@
 <?php
 
+declare(strict_types=1);
+
 use Heritage\Database\Migrations\Migration;
 use Heritage\Database\Schema\Blueprint;
 use Heritage\Support\Facades\Schema;
 
+/**
+ * Migration: create_cache_table
+ *
+ * Stores cached key-value entries for the database cache driver.
+ */
 return new class extends Migration
 {
     /**
@@ -16,12 +23,6 @@ return new class extends Migration
             $table->mediumText('value');
             $table->bigInteger('expiration')->index();
         });
-
-        Schema::create('cache_locks', function (Blueprint $table) {
-            $table->string('key')->primary();
-            $table->string('owner');
-            $table->bigInteger('expiration')->index();
-        });
     }
 
     /**
@@ -30,6 +31,5 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('cache');
-        Schema::dropIfExists('cache_locks');
     }
 };
