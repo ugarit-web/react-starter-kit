@@ -405,7 +405,13 @@ export function EntityStoreForm({
         if (!field.required || (field.kind ?? field.type) === 'boolean') {
             return true;
         }
-        return String(val ?? '').trim() !== '';
+        if (typeof val === 'string') {
+            return val.trim() !== '';
+        }
+        if (typeof val === 'number' || typeof val === 'boolean') {
+            return true;
+        }
+        return false;
     };
 
     const allRequiredPlainFilled = fields.every((field) =>
