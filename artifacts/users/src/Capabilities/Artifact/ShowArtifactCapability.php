@@ -19,6 +19,8 @@ class ShowArtifactCapability extends Capability
 {
     /**
      * Execute the capability business logic.
+     *
+     * @return Outcome
      */
     protected function perform(): Outcome
     {
@@ -29,6 +31,7 @@ class ShowArtifactCapability extends Capability
      * Build the outcome returned when perform() throws; unexpected exceptions are already reported.
      *
      * @param  Throwable  $e  The exception raised by perform().
+     * @return Outcome
      */
     protected function failed(Throwable $e): Outcome
     {

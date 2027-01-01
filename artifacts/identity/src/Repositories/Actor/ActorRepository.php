@@ -2,11 +2,10 @@
 
 namespace Ugarit\Artifacts\Identity\Repositories\Actor;
 
+use Heritage\Database\Eloquent\Builder;
 use Heritage\Repositories\ModelRepository;
 use Ugarit\Artifacts\Identity\Contracts\Repositories\Actor\ActorRepositoryInterface;
 use Ugarit\Artifacts\Identity\Models\Actor;
-
-use Ugarit\Artifacts\Identity\Parcels\Actor\Capabilities\SaveActorParcel;
 
 /**
  * Persistence of Actor records.
@@ -20,8 +19,6 @@ class ActorRepository extends ModelRepository implements ActorRepositoryInterfac
 {
     /**
      * Create a new repository instance.
-     *
-     * @param  Actor  $model
      */
     public function __construct(Actor $model)
     {
@@ -32,20 +29,26 @@ class ActorRepository extends ModelRepository implements ActorRepositoryInterfac
      * Eager-load related display sources so actor tables and details render
      * human-readable labels for entity, context, and actor type without N+1 queries.
      *
-     * @return \Heritage\Database\Eloquent\Builder<Actor>
+     * @return Builder<Actor>
      */
-    public function query(): \Heritage\Database\Eloquent\Builder
+    public function query(): Builder
     {
-        return parent::query()->with([
+        $relations = [
             'entity.user',
-            'entity.store',
             'entity.actors',
             'entity.entityType',
             'context.user',
-            'context.store',
             'context.actors',
             'context.entityType',
             'actorType',
-        ]);
+        ];
+
+        // Only eager-load store relations when the optional Stores artifact is installed.
+        if (class_exists(\Ugarit\Artifacts\Stores\Models\Store::class)) {
+            $relations[] = 'entity.store';
+            $relations[] = 'context.store';
+        }
+
+        return parent::query()->with($relations);
     }
 }

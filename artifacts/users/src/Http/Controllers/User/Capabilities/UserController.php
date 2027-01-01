@@ -31,6 +31,7 @@ class UserController extends Controller
     /**
      * List users, filtered, searched, sorted and paged by the query string.
      *
+     * @param  Request  $request
      * @return mixed
      */
     public function index(Request $request)

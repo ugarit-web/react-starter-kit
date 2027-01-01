@@ -7,26 +7,24 @@ namespace Ugarit\Artifacts\Users\Parcels\User\Capabilities;
 use Heritage\Parcels\Parcel;
 
 /**
- * Immutable data transfer parcel containing User attributes to create or update.
+ * The User attributes to save: an attached model is updated, otherwise one is created.
  *
- * When constructed via fromArray()/fromRequest(), the parcel tracks explicitly
- * provided keys so toAttributes() updates only submitted fields without clearing
- * omitted columns.
+ * Built with fromArray()/fromRequest(), the parcel remembers which keys were provided:
+ * toAttributes() returns only those, so a key sent as null clears its column while an
+ * omitted key leaves it untouched.
  */
 class SaveUserParcel extends Parcel
 {
     /**
-     * Create a new SaveUserParcel instance.
+     * Create a new Parcel instance.
      *
-     * @param  int|null  $id  The record identifier when updating an existing user.
-     * @param  string|null  $name  The user's display name.
-     * @param  string|null  $email  The user's unique email address.
-     * @param  string|null  $password  The plain-text password (hashed via model cast).
+     * @param  int|null  $id  The record identifier.
+     * @param  int|null  $entity_id  The entity_id column.
+     * @param  string|null  $username  The username column.
      */
     public function __construct(
         public ?int $id = null,
-        public ?string $name = null,
-        public ?string $email = null,
-        public ?string $password = null,
+        public ?int $entity_id = null,
+        public ?string $username = null,
     ) {}
 }

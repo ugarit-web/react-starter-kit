@@ -5,33 +5,47 @@ declare(strict_types=1);
 use Heritage\Database\Migrations\Migration;
 use Heritage\Database\Schema\Blueprint;
 use Heritage\Support\Facades\Schema;
+use Ugarit\Artifacts\Identity\Models\Entity;
 
 /**
  * Migration: create_users_table
  *
- * Owned by the Users artifact. Stores application user accounts
- * with support for authentication and security credentials.
+ * Owned by the Users artifact. Stores individual human accounts associated
+ * with an underlying entity record, using username as the primary unique identifier.
  */
 return new class extends Migration
 {
     /**
      * Run the migrations.
+     *
+     * @return void
      */
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
-            $table->string('password');
+            // Primary and foreign identifier referencing the unified entity
+            $table->foreignIdFor(Entity::class)->primary()->constrained('entities')->cascadeOnDelete();
+
+            // Unique username used as primary account identifier
+            $table->string('username')->unique();
+
+            // Remember me token for persistent authenticated sessions
             $table->rememberToken();
+
+            // Two-factor authentication credentials
+            $table->text('two_factor_secret')->nullable();
+            $table->text('two_factor_recovery_codes')->nullable();
+            $table->timestamp('two_factor_confirmed_at')->nullable();
+
+            // Record creation and update timestamps
             $table->timestamps();
         });
     }
 
     /**
      * Reverse the migrations.
+     *
+     * @return void
      */
     public function down(): void
     {

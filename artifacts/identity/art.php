@@ -9,11 +9,10 @@ use Heritage\Support\Artifact;
 /**
  * Artifact registration for the Ugarit Identity domain.
  *
- * Identity owns the canonical User entity and all user-centric data:
- * account attributes, profile information, passkeys, two-factor secrets,
- * and credential infrastructure. It does NOT own authentication flows
- * (those live in the Authentication artifact) nor access-control logic
- * (those live in the Authorization artifact).
+ * Identity owns the unified Entity and Actor domain layer.
+ * The canonical User account model resides in Ugarit\Artifacts\Users\Models\User,
+ * authentication workflows reside in the Authentication artifact, and access-control
+ * logic resides in the Authorization artifact.
  */
 return new class extends Artifact
 {

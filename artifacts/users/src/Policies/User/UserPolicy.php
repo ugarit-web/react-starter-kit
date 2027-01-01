@@ -14,6 +14,9 @@ class UserPolicy
 {
     /**
      * List User records.
+     *
+     * @param  Actor  $actor
+     * @return bool
      */
     public function viewAny(Actor $actor): bool
     {
@@ -22,6 +25,10 @@ class UserPolicy
 
     /**
      * View a User.
+     *
+     * @param  Actor  $actor
+     * @param  User  $model
+     * @return bool
      */
     public function view(Actor $actor, User $model): bool
     {
@@ -30,6 +37,9 @@ class UserPolicy
 
     /**
      * Create a User.
+     *
+     * @param  Actor  $actor
+     * @return bool
      */
     public function create(Actor $actor): bool
     {
@@ -38,6 +48,10 @@ class UserPolicy
 
     /**
      * Update a User.
+     *
+     * @param  Actor  $actor
+     * @param  User  $model
+     * @return bool
      */
     public function update(Actor $actor, User $model): bool
     {
@@ -46,6 +60,10 @@ class UserPolicy
 
     /**
      * Save a User: create it, or update the given one.
+     *
+     * @param  Actor  $actor
+     * @param  User|null  $model
+     * @return bool
      */
     public function save(Actor $actor, ?User $model = null): bool
     {
@@ -54,6 +72,10 @@ class UserPolicy
 
     /**
      * Delete a User.
+     *
+     * @param  Actor  $actor
+     * @param  User  $model
+     * @return bool
      */
     public function delete(Actor $actor, User $model): bool
     {
@@ -62,6 +84,10 @@ class UserPolicy
 
     /**
      * Restore a soft-deleted User.
+     *
+     * @param  Actor  $actor
+     * @param  User  $model
+     * @return bool
      */
     public function restore(Actor $actor, User $model): bool
     {
@@ -70,6 +96,10 @@ class UserPolicy
 
     /**
      * Permanently delete a User.
+     *
+     * @param  Actor  $actor
+     * @param  User  $model
+     * @return bool
      */
     public function forceDelete(Actor $actor, User $model): bool
     {

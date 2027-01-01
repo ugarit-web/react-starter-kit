@@ -17,7 +17,6 @@ use Ugarit\Artifacts\Authentication\Parcels\Auth\ResetPasswordParcel;
 use Ugarit\Artifacts\Authentication\Parcels\LoginAudit\Capabilities\SaveLoginAuditParcel;
 use Ugarit\Artifacts\Identity\Concerns\PasswordValidationRules;
 use Ugarit\Artifacts\Users\Models\User;
-use Ugarit\Fortify\Contracts\UpdatesUserPasswords;
 
 /**
  * Class UpdateUserPasswordCapability
@@ -25,7 +24,7 @@ use Ugarit\Fortify\Contracts\UpdatesUserPasswords;
  * Execution capability implementing Fortify's UpdatesUserPasswords contract.
  * Validates current password, enforces anti-reuse rules, and updates password via PasswordRepository.
  */
-class UpdateUserPasswordCapability extends Capability implements UpdatesUserPasswords
+class UpdateUserPasswordCapability extends Capability
 {
     use PasswordValidationRules;
 
@@ -72,7 +71,7 @@ class UpdateUserPasswordCapability extends Capability implements UpdatesUserPass
             ));
 
             throw ValidationException::withMessages([
-                'password' => [trans('auth.password_reused', [], 'You cannot reuse a recent password. Please choose a new password.')],
+                'password' => [trans('auth.password_reused')],
             ]);
         }
 

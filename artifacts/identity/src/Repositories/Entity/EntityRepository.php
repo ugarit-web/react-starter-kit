@@ -2,6 +2,7 @@
 
 namespace Ugarit\Artifacts\Identity\Repositories\Entity;
 
+use Heritage\Database\Eloquent\Builder;
 use Heritage\Repositories\ModelRepository;
 use Ugarit\Artifacts\Identity\Contracts\Repositories\Entity\EntityRepositoryInterface;
 use Ugarit\Artifacts\Identity\Models\Entity;
@@ -18,8 +19,6 @@ class EntityRepository extends ModelRepository implements EntityRepositoryInterf
 {
     /**
      * Create a new repository instance.
-     *
-     * @param  Entity  $model
      */
     public function __construct(Entity $model)
     {
@@ -30,15 +29,21 @@ class EntityRepository extends ModelRepository implements EntityRepositoryInterf
      * Eager-load related display sources so entity listings expose human-readable labels
      * without N+1 queries.
      *
-     * @return \Heritage\Database\Eloquent\Builder<Entity>
+     * @return Builder<Entity>
      */
-    public function query(): \Heritage\Database\Eloquent\Builder
+    public function query(): Builder
     {
-        return parent::query()->with([
+        $relations = [
             'entityType',
             'user',
-            'store',
             'actors',
-        ]);
+        ];
+
+        // Only eager-load the store relation when the optional Stores artifact is installed.
+        if (class_exists(\Ugarit\Artifacts\Stores\Models\Store::class)) {
+            $relations[] = 'store';
+        }
+
+        return parent::query()->with($relations);
     }
 }

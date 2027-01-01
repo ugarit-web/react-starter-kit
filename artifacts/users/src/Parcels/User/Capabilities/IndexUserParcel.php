@@ -7,38 +7,37 @@ namespace Ugarit\Artifacts\Users\Parcels\User\Capabilities;
 use Heritage\Parcels\QueryParcel;
 
 /**
- * Query criteria for listing User records, parsed from the request query string
- * via fromQuery(): `search`, `sort` (`-column` descending), `page`, `per_page`,
- * and explicit field filters.
+ * The criteria of the User listing, read from the query string with fromQuery():
+ * `search`, `sort` (`-column` descending), `page`, `per_page` and the filters below.
  */
 class IndexUserParcel extends QueryParcel
 {
     /**
-     * Create a new IndexUserParcel instance; non-null parameters act as filters.
+     * Create a new Parcel instance; each parameter is a filter, applied when it is not null.
      *
-     * @param  string|null  $email  Filter records matching this email address.
+     * @param  int|null  $entity_id  Only the records with this entity_id.
      */
     public function __construct(
-        public ?string $email = null,
+        public ?int $entity_id = null,
     ) {}
 
     /**
-     * Columns matched against the free-text search term.
+     * The columns the search term is matched against.
      *
      * @return array<int, string>
      */
     public function searchable(): array
     {
-        return ['name', 'email'];
+        return ['username'];
     }
 
     /**
-     * Columns permitted for sorting the user listing.
+     * The columns the listing may be sorted by.
      *
      * @return array<int, string>
      */
     public function sortable(): array
     {
-        return ['name', 'email', 'created_at'];
+        return ['username', 'created_at'];
     }
 }

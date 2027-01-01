@@ -6,16 +6,23 @@ namespace Apps\Panel\Http\Requests\Settings;
 
 use Heritage\Contracts\Validation\ValidationRule;
 use Heritage\Foundation\Http\FormRequest;
-use Ugarit\Fortify\InteractsWithTwoFactorState;
 
 /**
  * Class TwoFactorAuthenticationRequest
  *
- * Guards access to two-factor authentication management state on the security settings page.
+ * Native FormRequest guarding security settings access without Fortify.
  */
 class TwoFactorAuthenticationRequest extends FormRequest
 {
-    use InteractsWithTwoFactorState;
+    /**
+     * Authorize the authenticated user to view security settings.
+     *
+     * @return bool
+     */
+    public function authorize(): bool
+    {
+        return $this->user() !== null;
+    }
 
     /**
      * Get the validation rules that apply to the request.

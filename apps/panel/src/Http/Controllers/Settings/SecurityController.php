@@ -11,72 +11,54 @@ use Heritage\Http\RedirectResponse;
 use Heritage\Validation\Rules\Password;
 use Inertia\Inertia;
 use Inertia\Response;
-use Ugarit\Fortify\Features;
+use Ugarit\Artifacts\Authentication\Capabilities\Auth\UpdateUserPasswordCapability;
+use Ugarit\Artifacts\Users\Models\User;
 
 /**
  * Class SecurityController
  *
- * Handles password updates, two-factor authentication management, and passkey
- * listing inside the panel settings surface (`apps/panel`).
+ * Handles native password updates and security settings state inside
+ * the panel settings surface (`apps/panel`) without Fortify.
  */
 class SecurityController extends Controller
 {
     /**
      * Show the user's security settings page.
      *
-     * @param  \Apps\Panel\Http\Requests\Settings\TwoFactorAuthenticationRequest  $request
-     * @return \Inertia\Response
+     * @param  TwoFactorAuthenticationRequest  $request
+     * @return Response
      */
     public function edit(TwoFactorAuthenticationRequest $request): Response
     {
-        $props = [
-            /* @chisel-2fa */
-            'canManageTwoFactor' => Features::canManageTwoFactorAuthentication(),
-            /* @end-chisel-2fa */
-            /* @chisel-passkeys */
-            'canManagePasskeys' => Features::canManagePasskeys(),
-            'passkeys' => Features::canManagePasskeys()
-                ? $request->user()
-                    ->passkeys()
-                    ->select(['id', 'name', 'credential', 'created_at', 'last_used_at'])
-                    ->latest()
-                    ->get()
-                    ->map(fn ($passkey) => [
-                        'id' => $passkey->id,
-                        'name' => $passkey->name,
-                        'authenticator' => $passkey->authenticator,
-                        'created_at_diff' => $passkey->created_at->diffForHumans(),
-                        'last_used_at_diff' => $passkey->last_used_at?->diffForHumans(),
-                    ])
-                    ->values()
-                    ->all()
-                : [],
-            /* @end-chisel-passkeys */
+        /** @var User|null $user */
+        $user = $request->user();
+
+        return Inertia::render('panel/settings/Security', [
+            'canManageTwoFactor' => false,
+            'canManagePasskeys' => false,
+            'passkeys' => [],
+            'twoFactorEnabled' => $user !== null && $user->two_factor_confirmed_at !== null,
+            'requiresConfirmation' => true,
             'passwordRules' => Password::defaults()->toPasswordRulesString(),
-        ];
-
-        /* @chisel-2fa */
-        if (Features::canManageTwoFactorAuthentication()) {
-            $request->ensureStateIsValid();
-
-            $props['twoFactorEnabled'] = $request->user()->hasEnabledTwoFactorAuthentication();
-            $props['requiresConfirmation'] = Features::optionEnabled(Features::twoFactorAuthentication(), 'confirm');
-        }
-        /* @end-chisel-2fa */
-
-        return Inertia::render('panel/settings/Security', $props);
+        ]);
     }
 
     /**
-     * Update the authenticated user's password.
+     * Update the authenticated user's password via the centralized password manager.
      *
-     * @param  \Apps\Panel\Http\Requests\Settings\PasswordUpdateRequest  $request
-     * @return \Heritage\Http\RedirectResponse
+     * @param  PasswordUpdateRequest  $request
+     * @param  UpdateUserPasswordCapability  $updater
+     * @return RedirectResponse
      */
-    public function update(PasswordUpdateRequest $request): RedirectResponse
+    public function update(PasswordUpdateRequest $request, UpdateUserPasswordCapability $updater): RedirectResponse
     {
-        $request->user()->update([
-            'password' => $request->password,
+        /** @var User $user */
+        $user = $request->user();
+
+        $updater->update($user, [
+            'current_password' => (string) $request->input('current_password'),
+            'password' => (string) $request->input('password'),
+            'password_confirmation' => (string) $request->input('password_confirmation'),
         ]);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Password updated.')]);

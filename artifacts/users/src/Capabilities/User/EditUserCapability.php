@@ -35,6 +35,7 @@ class EditUserCapability extends Capability
      * Throw a CapabilityException to fail with displayable errors without reporting.
      *
      * @param  EditUserParcel  $data  The input parcel.
+     * @return Outcome
      */
     protected function perform(EditUserParcel $data): Outcome
     {
@@ -51,6 +52,7 @@ class EditUserCapability extends Capability
      * Build the outcome returned when perform() throws; unexpected exceptions are already reported.
      *
      * @param  Throwable  $e  The exception raised by perform().
+     * @return Outcome
      */
     protected function failed(Throwable $e): Outcome
     {

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Apps\Auth\Concerns;
 
-use Apps\Auth\Models\User;
 use Heritage\Contracts\Validation\ValidationRule;
 use Heritage\Validation\Rule;
+use Ugarit\Artifacts\Users\Models\User;
 
 /**
  * Trait ProfileValidationRules
@@ -54,8 +54,8 @@ trait ProfileValidationRules
             'email',
             'max:255',
             $userId === null
-                ? Rule::unique(User::class)
-                : Rule::unique(User::class)->ignore($userId),
+                ? Rule::unique(User::class, 'username')
+                : Rule::unique(User::class, 'username')->ignore($userId, 'entity_id'),
         ];
     }
 }

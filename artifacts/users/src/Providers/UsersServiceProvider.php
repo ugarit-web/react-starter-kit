@@ -19,16 +19,23 @@ class UsersServiceProvider extends ServiceProvider
      * Register users domain services into the IoC container.
      *
      * Bind interfaces, singletons, or any service-level dependencies here.
+     *
+     * @return void
      */
     public function register(): void
     {
-        // Users service bindings
+        $this->app->bind(
+            \Ugarit\Artifacts\Users\Contracts\Repositories\User\UserTranslationRepositoryInterface::class,
+            \Ugarit\Artifacts\Users\Repositories\User\UserTranslationRepository::class,
+        );
     }
 
     /**
      * Bootstrap users domain services.
      *
      * This method is called after all providers have been registered.
+     *
+     * @return void
      */
     public function boot(): void
     {

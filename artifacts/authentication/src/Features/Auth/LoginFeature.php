@@ -130,19 +130,19 @@ class LoginFeature extends Feature
 
         if ($outcome->result === LoginResult::ACCOUNT_LOCKED) {
             throw ValidationException::withMessages([
-                'email' => [trans('auth.locked', [], 'Too many failed login attempts. Your account is temporarily locked.')],
+                'email' => [trans('auth.locked')],
             ]);
         }
 
         if ($outcome->result === LoginResult::ACCOUNT_INACTIVE) {
             throw ValidationException::withMessages([
-                'email' => [trans('auth.inactive', [], 'Your account is currently inactive.')],
+                'email' => [trans('auth.inactive')],
             ]);
         }
 
         if ($outcome->result === LoginResult::ACTOR_NOT_AUTHORIZED) {
             throw ValidationException::withMessages([
-                'email' => [trans('auth.actor_not_authorized', [], 'You are not authorized to act within the selected organization.')],
+                'email' => [trans('auth.actor_not_authorized')],
             ]);
         }
 

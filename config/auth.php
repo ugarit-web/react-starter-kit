@@ -1,6 +1,6 @@
 <?php
 
-use Apps\Auth\Models\User;
+use Ugarit\Artifacts\Users\Models\User;
 
 return [
 

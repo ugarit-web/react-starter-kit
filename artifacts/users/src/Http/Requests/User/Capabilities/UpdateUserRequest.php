@@ -1,42 +1,27 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Ugarit\Artifacts\Users\Http\Requests\User\Capabilities;
 
 use Heritage\Foundation\Http\Attributes\ForAction;
 use Heritage\Foundation\Http\FormRequest;
-use Heritage\Validation\Rule;
 use Ugarit\Artifacts\Users\Capabilities\User\SaveUserCapability;
-use Ugarit\Artifacts\Users\Models\User;
 
 /**
- * Validates incoming payload for updating an existing User record.
+ * Validates payload for UpdateUserRequest.
  */
 #[ForAction(SaveUserCapability::class)]
 class UpdateUserRequest extends FormRequest
 {
     /**
-     * Validation rules applied to the incoming update payload.
+     * Validation rules applied to the incoming payload.
      *
-     * @return array<string, mixed>
+     * @return array<string, string>
      */
     public function rules(): array
     {
-        $user = $this->route('user');
-        $userId = $user instanceof User ? $user->id : $user;
-
         return [
-            'name' => ['sometimes', 'required', 'string', 'max:255'],
-            'email' => [
-                'sometimes',
-                'required',
-                'string',
-                'email',
-                'max:255',
-                Rule::unique('users', 'email')->ignore($userId),
-            ],
-            'password' => ['sometimes', 'nullable', 'string', 'min:8'],
+            'entity_id' => 'required|integer|exists:entities,id',
+            'username' => 'required|string|max:255',
         ];
     }
 }

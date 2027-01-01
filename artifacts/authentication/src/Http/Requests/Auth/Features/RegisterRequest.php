@@ -12,8 +12,9 @@ use Ugarit\Artifacts\Identity\Concerns\PasswordValidationRules;
 /**
  * Class RegisterRequest
  *
- * FormRequest responsible for validating incoming HTTP payloads for entity user registration.
- * Declares validation constraints on display name, primary email contact, and password security.
+ * FormRequest responsible for validating incoming HTTP payloads for new user registration.
+ * Declares validation constraints on display name, optional username, primary email contact,
+ * optional phone contact, and password security.
  */
 #[ForAction(RegisterFeature::class)]
 class RegisterRequest extends FormRequest
@@ -21,7 +22,7 @@ class RegisterRequest extends FormRequest
     use PasswordValidationRules;
 
     /**
-     * Determine if the user is authorized to make this request.
+     * Determine if the user is authorized to submit a registration request.
      *
      * @return bool
      */
@@ -38,8 +39,10 @@ class RegisterRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['nullable', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:255'],
+            'username' => ['nullable', 'string', 'max:255', 'alpha_dash', 'unique:users,username'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:contacts,contact_value'],
+            'phone' => ['nullable', 'string', 'max:50'],
             'password' => $this->passwordRules(),
         ];
     }

@@ -1,33 +1,18 @@
 <?php
 
-declare(strict_types=1);
-
 namespace Ugarit\Artifacts\Users\Database\Factories;
 
 use Heritage\Database\Eloquent\Factories\Factory;
-use Heritage\Support\Facades\Hash;
-use Heritage\Support\Str;
+use Ugarit\Artifacts\Identity\Models\Entity;
 use Ugarit\Artifacts\Users\Models\User;
 
 /**
- * Factory for generating test User instances in the Ugarit Ecosystem.
+ * Unified factory for User entities and their multilingual translations.
  *
  * @extends Factory<User>
  */
 class UserFactory extends Factory
 {
-    /**
-     * The model that this factory builds.
-     *
-     * @var class-string<User>
-     */
-    protected $model = User::class;
-
-    /**
-     * The current password being used by the factory.
-     */
-    protected static ?string $password;
-
     /**
      * Define the model's default state.
      *
@@ -36,21 +21,8 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
-            'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
-            'remember_token' => Str::random(10),
+            'entity_id' => Entity::factory(),
+            'username' => $this->faker->words(2, true),
         ];
-    }
-
-    /**
-     * Indicate that the model's email address should be unverified.
-     */
-    public function unverified(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'email_verified_at' => null,
-        ]);
     }
 }

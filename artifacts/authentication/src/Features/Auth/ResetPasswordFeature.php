@@ -15,7 +15,6 @@ use Ugarit\Artifacts\Authentication\Outcomes\Auth\AuthOutcome;
 use Ugarit\Artifacts\Authentication\Parcels\Auth\ResetPasswordParcel;
 use Ugarit\Artifacts\Identity\Concerns\PasswordValidationRules;
 use Ugarit\Artifacts\Users\Models\User;
-use Ugarit\Fortify\Contracts\ResetsUserPasswords;
 
 /**
  * Class ResetPasswordFeature
@@ -23,7 +22,7 @@ use Ugarit\Fortify\Contracts\ResetsUserPasswords;
  * Feature workflow orchestrating user password resets with strict anti-reuse policy enforcement,
  * central credential lifecycle management, and immutable audit logging.
  */
-class ResetPasswordFeature extends Feature implements ResetsUserPasswords
+class ResetPasswordFeature extends Feature
 {
     use PasswordValidationRules;
 
@@ -71,7 +70,7 @@ class ResetPasswordFeature extends Feature implements ResetsUserPasswords
 
         if ($outcome->result === ResetPasswordResult::PASSWORD_REUSED) {
             throw ValidationException::withMessages([
-                'password' => [trans('auth.password_reused', [], 'You cannot reuse a recent password. Please choose a new password.')],
+                'password' => [trans('auth.password_reused')],
             ]);
         }
 

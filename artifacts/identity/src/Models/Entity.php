@@ -10,9 +10,11 @@ use Heritage\Database\Eloquent\Relations\BelongsTo;
 use Heritage\Database\Eloquent\Relations\HasMany;
 use Heritage\Database\Eloquent\Relations\HasOne;
 use Heritage\Database\Eloquent\SoftDeletes;
+use Ugarit\Artifacts\Contacts\Models\Contact;
 use Ugarit\Artifacts\Identity\Contracts\Models\EntityModelContract;
 use Ugarit\Artifacts\Identity\Support\EntityModelResolver;
 use Ugarit\Artifacts\Taxonomy\Models\Type;
+use Ugarit\Artifacts\Users\Models\User;
 
 /**
  * Eloquent model representing a unified Entity in the identity domain.

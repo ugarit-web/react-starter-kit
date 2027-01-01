@@ -11,7 +11,6 @@
     "require":  {
                     "php":  "^8.3",
                     "ugarit/chisel":  "^1.00.00",
-                    "ugarit/fortify":  "^1.00.00",
                     "ugarit/framework":  "^1.07.00",
                     "ugarit/tinker":  "^1.00.00",
                     "ugarit/wayfinder":  "^1.00.00",
@@ -42,6 +41,9 @@
                                    "Ugarit\\Artifacts\\Company\\":  "artifacts/company/src/",
                                    "Ugarit\\Artifacts\\Company\\Database\\Factories\\":  "artifacts/company/database/factories/",
                                    "Ugarit\\Artifacts\\Company\\Database\\Seeders\\":  "artifacts/company/database/seeders/",
+                                   "Ugarit\\Artifacts\\Contacts\\":  "artifacts/contacts/src/",
+                                   "Ugarit\\Artifacts\\Contacts\\Database\\Factories\\":  "artifacts/contacts/database/factories/",
+                                   "Ugarit\\Artifacts\\Contacts\\Database\\Seeders\\":  "artifacts/contacts/database/seeders/",
                                    "Ugarit\\Artifacts\\Geography\\":  "artifacts/geography/src/",
                                    "Ugarit\\Artifacts\\Geography\\Database\\Factories\\":  "artifacts/geography/database/factories/",
                                    "Ugarit\\Artifacts\\Geography\\Database\\Seeders\\":  "artifacts/geography/database/seeders/",
